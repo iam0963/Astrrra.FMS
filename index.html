@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Astrrra FMS &amp; Self-Discipline Hub — Hybrid v5</title>
+    <title>Astrrra FMS &amp; Self-Discipline Hub — Hybrid v5.2</title>
     <!-- =========================================================================
          ASTRRRA GO-LIVE CONFIGURATION (PASTE YOUR STEP 4 URL ONCE BELOW!)
          1. Open this file in Notepad (or any text editor).
          2. Replace PASTE_YOUR_STEP4_WEB_APP_URL_HERE with your Apps Script /exec URL.
-         3. Save as index.html and upload to Netlify Drop or GitHub Pages.
-         Every staff phone will then auto-connect & auto-sync with zero setup!
+         3. Save as index.html and drag your folder to Netlify Drop / Deploys.
+         Every staff phone will auto-connect & auto-sync with zero setup!
          ========================================================================= -->
     <script>
         const ASTRRRA_LIVE_CONFIG = {
             // REQUIRED: Paste your Step 4 Apps Script Web App URL (ends with /exec)
-            scriptUrl: 'https://script.google.com/macros/s/AKfycbyRPChexWliBWG-DLy9szeLnkdVVb8i0DcnLTZWzs3D5b3o83G88LNpjt_w_vIhHrnT/exec',
+            scriptUrl: 'PASTE_YOUR_STEP4_WEB_APP_URL_HERE',
 
-            // OPTIONAL: Paste your Master FMS Google Sheet URL (for reference)
+            // OPTIONAL: Leave blank (your /exec URL is already bound to your Master FMS Sheet)
             fmsSheetUrl: '',
 
-            // OPTIONAL: Paste your Astrrra Employees Google Sheet URL (syncs staff logins)
-            empSheetUrl: 'https://docs.google.com/spreadsheets/d/1yTQ8WQVgQg07eyNnc7xTkNRztoFTIRniLgO0sO7Ao7A/edit?usp=sharing',
+            // OPTIONAL: Paste your Astrrra Employees Google Sheet URL to sync staff changes live
+            empSheetUrl: '',
 
             // RECOMMENDED: Keep both true for automatic mobile sync across all phones
             autoPullOnLogin: true,
@@ -124,6 +124,11 @@
                     </p>
                 </div>
 
+                <label class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+                    <input id="loginRememberMe" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                    <span>Keep me signed in on this device (until I tap Logout)</span>
+                </label>
+
                 <div id="loginError" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300"></div>
 
                 <button
@@ -148,12 +153,12 @@
                         A
                     </div>
                     <div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
                             <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                                 Astrrra FMS &amp; Checklist
                             </h1>
                             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
-                                v5 Hybrid • DD-MM-YYYY
+                                v5.2 Hybrid • DD-MM-YYYY
                             </span>
                             <button
                                 type="button"
@@ -163,6 +168,42 @@
                                 class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-indigo-100 hover:text-indigo-700 transition cursor-pointer"
                             >
                                 ⚪ Local Mode
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                            4-Stage Active Pipeline • Self-Discipline &amp; Google Sheets Live Sync
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Header Actions -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <!-- Expandable Data & Sync Dropdown (Admin, CRM & Chairperson) -->
+                    <div id="dataSyncWrapper" class="relative hidden">
+                        <button
+                            type="button"
+                            onclick="toggleDataSyncMenu(event)"
+                            class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                        >
+                            <span>⚡ Data &amp; Sync</span>
+                            <span class="text-[10px]">▾</span>
+                        </button>
+                        <div
+                            id="dataSyncMenu"
+                            class="hidden absolute right-0 mt-2 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-1.5 z-50 space-y-1 text-xs"
+                        >
+                            <button type="button" onclick="closeDataSyncMenu(); pullFromGoogleSheets(false);" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-emerald-700 dark:text-emerald-400 cursor-pointer">
+                                ⬇️ Pull from Google Sheet
+                            </button>
+                            <button type="button" onclick="closeDataSyncMenu(); pushToGoogleSheets(false);" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer">
+                                ⬆️ Push to Google Sheet
+                            </button>
+                            <div class="border-t border-slate-100 dark:border-slate-800 my-1"></div>
+                            <button type="button" onclick="closeDataSyncMenu(); window.downloadCleanExcelWorkbook();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium cursor-pointer">
+                                📥 Download 7-Tab v5 Excel
+                            </button>
+                            <button type="button" onclick="closeDataSyncMenu(); triggerExcelImport();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium cursor-pointer">
+                                📤 Import Excel (.xlsx)
                             </button>
                         </div>
                         <input id="excelImportInput" type="file" accept=".xlsx,.xls" class="hidden" onchange="handleExcelImport(event)" />
@@ -212,10 +253,10 @@
                 <button type="button" data-tab="tasks" onclick="switchMainTab('tasks')" class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
                     ✅ Tasks / Checklist
                 </button>
-                <button type="button" id="navEmployeesBtn" data-tab="employees" onclick="switchMainTab('employees')" class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+                <button type="button" id="navEmployeesBtn" data-tab="employees" onclick="switchMainTab('employees')" class="hidden nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
                     👥 Manage Employees
                 </button>
-                <button type="button" id="navSyncBtn" data-tab="sync" onclick="switchMainTab('sync')" class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+                <button type="button" id="navSyncBtn" data-tab="sync" onclick="switchMainTab('sync')" class="hidden nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
                     🔗 Sheet Links &amp; Sync
                 </button>
             </div>
@@ -224,7 +265,7 @@
         <!-- Main Content Container -->
         <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
 
-            <!-- ==================== TAB 1: ACTIVE PIPELINE (4-COLUMN KANBAN + TABLE) ==================== -->
+            <!-- ==================== TAB 1: ACTIVE PIPELINE (4-COLUMN KANBAN + 7-TAB TABLE) ==================== -->
             <section id="tab-pipeline" class="space-y-4">
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -245,7 +286,7 @@
                                     Kanban
                                 </button>
                                 <button type="button" id="viewTableBtn" onclick="setPipelineView('table')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
-                                    Sheet Table
+                                    7-Tab Sheet Table
                                 </button>
                             </div>
                             <button type="button" id="addNewJobBtn" onclick="openJobModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
@@ -337,7 +378,7 @@
                     </div>
                 </div>
 
-                <!-- Sheet Table View -->
+                <!-- Full 7-Tab Sheet Table View -->
                 <div id="fmsTableView" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
                     <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-1.5">
@@ -345,6 +386,9 @@
                             <button type="button" data-sheet="running" onclick="switchWorkbookSheet('running')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">RunningPendency sheet</button>
                             <button type="button" data-sheet="complete" onclick="switchWorkbookSheet('complete')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">complete sheet</button>
                             <button type="button" data-sheet="payment" onclick="switchWorkbookSheet('payment')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">payment sheet</button>
+                            <button type="button" data-sheet="masterLists" onclick="switchWorkbookSheet('masterLists')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Master_Lists</button>
+                            <button type="button" data-sheet="taskMaster" onclick="switchWorkbookSheet('taskMaster')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Task_Master</button>
+                            <button type="button" data-sheet="taskLogs" onclick="switchWorkbookSheet('taskLogs')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Task_Logs</button>
                         </div>
                         <span id="workbookRowCount" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 rows</span>
                     </div>
@@ -398,7 +442,6 @@
 
             <!-- ==================== TAB 3: TASKS / CHECKLIST (HYBRID MANAGEMENT + STAFF WORKSPACE) ==================== -->
             <section id="tab-tasks" class="hidden space-y-5">
-                <!-- Header Bar -->
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Tasks, Delegations &amp; Daily Checklists</h2>
@@ -424,7 +467,6 @@
 
                 <!-- MANAGEMENT MIS OVERVIEW (Visible to Admin & Chairperson only) -->
                 <div id="mgmtTaskOverview" class="hidden space-y-4">
-                    <!-- 6 KPI Cards -->
                     <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
                         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
                             <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Total Tasks</div>
@@ -458,9 +500,7 @@
                         </div>
                     </div>
 
-                    <!-- Side-by-Side Delegation vs Checklist Work Overview -->
                     <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-                        <!-- Delegation Overview -->
                         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">📋 Delegation Work Overview</h3>
@@ -494,7 +534,6 @@
                             </div>
                         </div>
 
-                        <!-- Checklist Overview -->
                         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">✅ Checklist Work Overview</h3>
@@ -529,7 +568,6 @@
                         </div>
                     </div>
 
-                    <!-- Top Performers / Needs Attention / Department Bottlenecks -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
                             <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">🌟 Top Performers</h4>
@@ -580,7 +618,7 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 4: MANAGE EMPLOYEES ==================== -->
+            <!-- ==================== TAB 4: MANAGE EMPLOYEES (ADMIN & CHAIRPERSON ONLY) ==================== -->
             <section id="tab-employees" class="hidden space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
                     <div>
@@ -613,27 +651,29 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 5: SHEET LINKS & LIVE SYNC ==================== -->
-            <section id="tab-sync" class="hidden space-y-4">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4 max-w-3xl">
+            <!-- ==================== TAB 5: SHEET LINKS & LIVE 8-TAB SYNC HEALTH AUDIT ==================== -->
+            <section id="tab-sync" class="hidden space-y-5">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4 max-w-4xl">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Google Sheets &amp; Apps Script Live Sync (Step 4)</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Google Sheets &amp; Apps Script Live Sync (v5.2)</h2>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            Connect your deployed <strong>Astrrra Hybrid v5 Apps Script Web App URL</strong> for live two-way sync across all 7 tabs with <strong>DD-MM-YYYY</strong> dates.
+                            Connect your deployed <strong>Astrrra Hybrid v5.2 Apps Script Web App URL</strong> for live two-way sync across all 7 FMS tabs + Employees with <strong>DD-MM-YYYY</strong> dates.
                         </p>
                     </div>
                     <div class="space-y-3 text-xs sm:text-sm">
                         <div>
-                            <label class="block text-xs font-semibold mb-1">Apps Script Web App URL (Required for Live Sync)</label>
+                            <label class="block text-xs font-semibold mb-1">Apps Script Web App URL (Required — ends with /exec)</label>
                             <input id="syncScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold mb-1">Master FMS Google Sheet URL (Reference)</label>
-                            <input id="syncFmsSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold mb-1">Astrrra Employees Google Sheet URL (Optional)</label>
-                            <input id="syncEmpSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Master FMS Google Sheet URL (Optional)</label>
+                                <input id="syncFmsSheetUrl" type="url" placeholder="Optional — already linked via /exec URL" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Astrrra Employees Google Sheet URL (Optional)</label>
+                                <input id="syncEmpSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+                            </div>
                         </div>
                         <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
                             <input id="syncAutoToggle" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
@@ -644,10 +684,10 @@
                         <button type="button" onclick="saveSyncSettings()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">
                             💾 Save Links
                         </button>
-                        <button type="button" onclick="pullFromGoogleSheets()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
+                        <button type="button" onclick="pullFromGoogleSheets(false)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
                             ⬇️ Pull from Google Sheet
                         </button>
-                        <button type="button" onclick="pushToGoogleSheets()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold cursor-pointer">
+                        <button type="button" onclick="pushToGoogleSheets(false)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold cursor-pointer">
                             ⬆️ Push to Google Sheet
                         </button>
                         <button type="button" onclick="window.downloadCleanExcelWorkbook()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold cursor-pointer">
@@ -655,6 +695,21 @@
                         </button>
                     </div>
                     <p id="lastSyncInfo" class="text-xs text-slate-500 dark:text-slate-400">Status: Running in local browser storage until Apps Script Bridge is connected.</p>
+                </div>
+
+                <!-- LIVE 8-TAB SYNC HEALTH AUDIT -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3 max-w-4xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">📊 Live 8-Tab Sync Health Audit</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Shows exact live row counts synced from your Google Sheet vs. loaded in the portal.</p>
+                        </div>
+                        <button type="button" onclick="pullFromGoogleSheets(false)" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 cursor-pointer">
+                            🔄 Re-Check All Tabs
+                        </button>
+                    </div>
+                    <div id="syncAuditGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                    <p id="detectedTabsSummary" class="text-[11px] text-slate-500 dark:text-slate-400 pt-1"></p>
                 </div>
             </section>
         </main>
@@ -684,7 +739,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold mb-1">Job ID</label>
-                        <input id="jobIdInput" type="text" placeholder="Auto e.g. AST-015" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+                        <input id="jobIdInput" type="text" placeholder="Auto e.g. AST-223" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
                     </div>
                     <div>
                         <label class="block text-xs font-semibold mb-1">Assigned Role</label>
@@ -935,7 +990,7 @@
         </div>
     </div>
 
-    <!-- ==================== APPLICATION SCRIPT (VERIFIED HYBRID v5) ==================== -->
+    <!-- ==================== APPLICATION SCRIPT (VERIFIED HYBRID v5.2) ==================== -->
     <script>
         /* =========================================================================
            1. UTILITIES: DD-MM-YYYY DATES, ROLE NORMALIZATION, ESCAPING & STORAGE
@@ -1137,26 +1192,28 @@
         });
 
         /* =========================================================================
-           2. DEFAULT DATA (REAL ASTRRRA EMPLOYEES + HYBRID v5 WORKBOOKS + TASKS)
+           2. DEFAULT DATA (VERIFIED LIVE ASTRRRA_EMPLOYEES PHONES + HYBRID v5.2)
            ========================================================================= */
         const STORAGE_KEYS = {
-            employees: 'astrrra_v5_employees',
-            workbooks: 'astrrra_v5_workbooks',
-            masterLists: 'astrrra_v5_masterlists',
-            taskRules: 'astrrra_v5_task_rules',
-            taskLogs: 'astrrra_v5_task_logs',
+            employees: 'astrrra_v52_employees',
+            workbooks: 'astrrra_v52_workbooks',
+            masterLists: 'astrrra_v52_masterlists',
+            taskRules: 'astrrra_v52_task_rules',
+            taskLogs: 'astrrra_v52_task_logs',
             syncConfig: 'astrrra_v5_sync_config',
+            session: 'astrrra_v52_session',
             theme: 'astrrra_v5_theme'
         };
 
+        // Verified directly from live Astrrra_Employees.csv in Google Drive
         const DEFAULT_EMPLOYEES = [
-            { id: 'emp_ashish', name: 'Ashish Mittal', dept: 'Admin', role: 'admin', phone: '9555364253', status: 'Active' },
-            { id: 'emp_poonam', name: 'Poonam JI', dept: 'CRM', role: 'crm', phone: '9212762826', status: 'Active' },
-            { id: 'emp_manish', name: 'Manish Ji', dept: 'Designer', role: 'designer', phone: '8860581643', status: 'Active' },
-            { id: 'emp_mahender', name: 'Mahender Ji', dept: 'PG Production', role: 'pg_production', phone: '9999354068', status: 'Active' },
-            { id: 'emp_chanderkant', name: 'Chanderkant ji', dept: 'F23 Production', role: 'f23_production', phone: '9555951004', status: 'Active' },
-            { id: 'emp_client', name: 'abcd (trial)', dept: 'Client', role: 'client', phone: '9555364253', status: 'Active' },
-            { id: 'emp_ramchander', name: 'Ram chander Mittal JI', dept: 'Chairperson', role: 'chairperson', phone: '9811152826', status: 'Active' }
+            { id: 'emp_ashish', name: 'Ashish Mittal', dept: 'Admin', role: 'admin', phone: '+91 9555364253', status: 'Active' },
+            { id: 'emp_poonam', name: 'Poonam JI', dept: 'CRM', role: 'crm', phone: '+91 9350172826', status: 'Active' },
+            { id: 'emp_manish', name: 'Manish Ji', dept: 'Designer', role: 'designer', phone: '+91 9013911643', status: 'Active' },
+            { id: 'emp_mahender', name: 'Mahender Ji', dept: 'PG Production', role: 'pg_production', phone: '+91 9818094068', status: 'Active' },
+            { id: 'emp_chanderkant', name: 'Chanderkant ji', dept: 'F23 Production', role: 'f23_production', phone: '+91 7827951004', status: 'Active' },
+            { id: 'emp_client', name: 'abcd (trial)', dept: 'Client', role: 'client', phone: '+91 9811364253', status: 'Active' },
+            { id: 'emp_ramchander', name: 'Ram chander Mittal JI', dept: 'Chairperson', role: 'chairperson', phone: '+91 9312272826', status: 'Active' }
         ].map(e => ({ ...e, password: generateAutoPassword(e.name, e.phone) }));
 
         const DEFAULT_MASTER_LISTS = {
@@ -1173,45 +1230,45 @@
                     'S.NO': 1,
                     'PO Date': formatDateDDMMYYYY(addDaysISO(-5)),
                     'PO Number': '',
-                    'PARTY NAME': 'Sunrise Confectionery',
-                    'PRODUCT NAME': '500g Premium Mithai Box',
-                    'Print Specification': '4 Color + Matte Lam + Gold Foil',
+                    'PARTY NAME': 'Indogulf',
+                    'PRODUCT NAME': 'minato 600 gm',
+                    'Print Specification': 'cmyk+ white metallic, uv hybrid',
                     'PO Qty': '15,000',
-                    'Carton Size (L*W*H)': '210*150*60',
-                    'Ups': '4',
-                    'Sheet Size': '25*36',
-                    'Sheet Quality & Qty': '350 GSM FBB',
-                    'Pcs As Per Sheet': '15,000',
-                    'Status': '0.3 Design Correction & Approval',
-                    'Assigned Role': 'Designer',
-                    'Print Plate Status': 'Pending Approval',
+                    'Carton Size (L*W*H)': '205*40*265',
+                    'Ups': '2 ups',
+                    'Sheet Size': '25*33',
+                    'Sheet Quality & Qty': '296 gb',
+                    'Pcs As Per Sheet': '',
+                    'Status': '0.1 Enquiry & Punching of Order',
+                    'Assigned Role': 'CRM',
+                    'Print Plate Status': 'Pending',
                     'Print By': '',
-                    'Remarks': 'Artwork foil-stamping proof sent for client sign-off',
-                    'Job ID': 'AST-001',
-                    'Due Date': formatDateDDMMYYYY(addDaysISO(1)),
-                    'Priority': 'High'
+                    'Remarks': 'Sample preview row — pull live Google Sheet to load all real orders',
+                    'Job ID': 'AST-003',
+                    'Due Date': formatDateDDMMYYYY(addDaysISO(2)),
+                    'Priority': 'Normal'
                 },
                 {
                     'S.NO': 2,
                     'PO Date': formatDateDDMMYYYY(getTodayISO()),
                     'PO Number': '',
-                    'PARTY NAME': 'abcd (trial)',
-                    'PRODUCT NAME': 'Mono Carton 250ml',
+                    'PARTY NAME': 'Dhanesha',
+                    'PRODUCT NAME': 'dagger 100 gm',
                     'Print Specification': '4 Color + UV',
-                    'PO Qty': '25,000',
+                    'PO Qty': '24,000',
                     'Carton Size (L*W*H)': '65*65*150',
                     'Ups': '8',
                     'Sheet Size': '28*40',
                     'Sheet Quality & Qty': '300 GSM FBB',
-                    'Pcs As Per Sheet': '25,000',
-                    'Status': '0.1 Enquiry & Punching of Order',
-                    'Assigned Role': 'CRM',
+                    'Pcs As Per Sheet': '24,000',
+                    'Status': '0.4 Design Approval & Farma Setting',
+                    'Assigned Role': 'Designer',
                     'Print Plate Status': 'Pending',
                     'Print By': '',
-                    'Remarks': 'New quote confirmed via email — awaiting PO copy',
-                    'Job ID': 'AST-002',
+                    'Remarks': 'Design approval & farma setting in progress',
+                    'Job ID': 'AST-008',
                     'Due Date': formatDateDDMMYYYY(getTodayISO()),
-                    'Priority': 'Urgent'
+                    'Priority': 'High'
                 }
             ],
             running: [
@@ -1219,21 +1276,21 @@
                     'S.NO': 1,
                     'PO Date': formatDateDDMMYYYY(addDaysISO(-6)),
                     'PO Number': 'PO-8841',
-                    'PARTY NAME': 'Royal Spices India',
-                    'PRODUCT NAME': '100g Garam Masala Carton',
+                    'PARTY NAME': 'Dehaat',
+                    'PRODUCT NAME': 'dehat ghee',
                     'Print Specification': '4 Color + Gloss',
-                    'PO Qty': '40,000',
+                    'PO Qty': '12,000',
                     'Carton Size (L*W*H)': '85*40*125',
                     'Ups': '12',
                     'Sheet Size': '23*36',
                     'Sheet Quality & Qty': '300 GSM FBB',
-                    'Pcs As Per Sheet': '40,000',
+                    'Pcs As Per Sheet': '12,000',
                     'Status': '2.2 Offset Printing in Progress',
                     'Assigned Role': 'CRM',
                     'Print Plate Status': 'Plates Ready',
                     'Print By': 'In-house Press',
-                    'Remarks': '300 GSM FBB paper ordered; offset printing scheduled',
-                    'Job ID': 'AST-003',
+                    'Remarks': 'Offset printing scheduled',
+                    'Job ID': 'AST-005',
                     'Due Date': formatDateDDMMYYYY(addDaysISO(2)),
                     'Priority': 'Normal'
                 },
@@ -1241,21 +1298,21 @@
                     'S.NO': 2,
                     'PO Date': formatDateDDMMYYYY(addDaysISO(-8)),
                     'PO Number': 'PO-8820',
-                    'PARTY NAME': 'Bikaner Heritage Foods',
-                    'PRODUCT NAME': '1kg Dry Fruit Rigid Box',
+                    'PARTY NAME': 'JU',
+                    'PRODUCT NAME': 'iran export',
                     'Print Specification': '4 Color + Matte Lam + Spot UV',
-                    'PO Qty': '8,000',
+                    'PO Qty': '56,000',
                     'Carton Size (L*W*H)': '260*180*75',
                     'Ups': '2',
                     'Sheet Size': '28*40',
-                    'Sheet Quality & Qty': '400 GSM Duplex',
-                    'Pcs As Per Sheet': '8,000',
+                    'Sheet Quality & Qty': '350 GSM FBB',
+                    'Pcs As Per Sheet': '56,000',
                     'Status': '3.1 Peeragarhi — Lamination / Die-Cut / Pasting',
                     'Assigned Role': 'PG Production',
                     'Print Plate Status': 'Done',
                     'Print By': 'In-house Press',
-                    'Remarks': 'Matte lamination done — die-cutting at Peeragarhi Plant',
-                    'Job ID': 'AST-004',
+                    'Remarks': 'Die-cutting at Peeragarhi Plant',
+                    'Job ID': 'AST-010',
                     'Due Date': formatDateDDMMYYYY(getTodayISO()),
                     'Priority': 'Urgent'
                 },
@@ -1263,8 +1320,8 @@
                     'S.NO': 3,
                     'PO Date': formatDateDDMMYYYY(addDaysISO(-10)),
                     'PO Number': 'PO-8802',
-                    'PARTY NAME': 'NutriVita Wellness',
-                    'PRODUCT NAME': 'Protein Jar Outer Sleeve',
+                    'PARTY NAME': 'Ratnakar',
+                    'PRODUCT NAME': 'trizone',
                     'Print Specification': '4 Color + Drip Off',
                     'PO Qty': '12,000',
                     'Carton Size (L*W*H)': '120*120*220',
@@ -1276,40 +1333,31 @@
                     'Assigned Role': 'F23 Production',
                     'Print Plate Status': 'Done',
                     'Print By': 'In-house Press',
-                    'Remarks': 'QC passed at F23 — final corrugated packing & invoice pending',
-                    'Job ID': 'AST-005',
+                    'Remarks': 'QC passed at F23 — final packing pending',
+                    'Job ID': 'AST-007',
                     'Due Date': formatDateDDMMYYYY(addDaysISO(-1)),
                     'Priority': 'High'
                 }
             ],
             complete: [
                 {
-                    'Job ID': 'AST-006',
-                    'PARTY NAME': 'Sunrise Confectionery',
-                    'PRODUCT NAME': 'Festive Gift Hamper Box',
+                    'Job ID': 'AST-001',
+                    'PARTY NAME': 'Advance Agro',
+                    'PRODUCT NAME': '500ml Mono Carton',
                     'PO Qty': '10,000',
                     'Dispatched Date': formatDateDDMMYYYY(addDaysISO(-3)),
-                    'Remarks': 'Delivered via Tempo DL-1L-8821'
+                    'Remarks': 'Delivered'
                 }
             ],
             payment: [
                 {
-                    'Job ID': 'AST-006',
-                    'PARTY NAME': 'Sunrise Confectionery',
-                    'PRODUCT NAME': 'Festive Gift Hamper Box',
+                    'Job ID': 'AST-001',
+                    'PARTY NAME': 'Advance Agro',
+                    'PRODUCT NAME': '500ml Mono Carton',
                     'Amount': 125000,
                     'Due Date': formatDateDDMMYYYY(addDaysISO(-2)),
                     'Payment Status': 'Overdue',
                     'Remarks': 'Follow up with Accounts Dept'
-                },
-                {
-                    'Job ID': 'AST-007',
-                    'PARTY NAME': 'abcd (trial)',
-                    'PRODUCT NAME': 'Sample Display Carton',
-                    'Amount': 42000,
-                    'Due Date': formatDateDDMMYYYY(addDaysISO(4)),
-                    'Payment Status': 'Pending',
-                    'Remarks': '30-day credit window'
                 }
             ]
         };
@@ -1319,7 +1367,7 @@
             { id: 'TSK-102', category: 'Checklist', desc: 'Verify All Artwork Proofs & Farma Layouts Before Plate Release', assignee: 'emp_manish', freq: 'daily', priority: 'High', dueDate: getTodayISO() },
             { id: 'TSK-103', category: 'Checklist', desc: 'Peeragarhi Plant Floor Machine & Lamination Readiness Check', assignee: 'emp_mahender', freq: 'daily', priority: 'Medium', dueDate: getTodayISO() },
             { id: 'TSK-104', category: 'Checklist', desc: 'F23 Final QC, Carton Count & Dispatch Challan Verification', assignee: 'emp_chanderkant', freq: 'daily', priority: 'High', dueDate: getTodayISO() },
-            { id: 'TSK-105', category: 'Delegation', desc: 'Follow up with Sunrise Confectionery for Overdue Invoice', assignee: 'emp_poonam', freq: 'once', priority: 'Urgent', dueDate: addDaysISO(-1) },
+            { id: 'TSK-105', category: 'Delegation', desc: 'Follow up on Overdue Payment Entries', assignee: 'emp_poonam', freq: 'once', priority: 'Urgent', dueDate: addDaysISO(-1) },
             { id: 'TSK-106', category: 'Delegation', desc: 'Prepare 350 GSM FBB Paper Vendor Comparison Sheet', assignee: 'emp_manish', freq: 'once', priority: 'Medium', dueDate: addDaysISO(2) }
         ];
 
@@ -1368,6 +1416,8 @@
         let masterLists = loadState(STORAGE_KEYS.masterLists, DEFAULT_MASTER_LISTS);
         let checklistRules = loadState(STORAGE_KEYS.taskRules, DEFAULT_TASK_RULES).map(normalizeTaskRule);
         let checklistLogs = loadState(STORAGE_KEYS.taskLogs, DEFAULT_TASK_LOGS);
+        let lastTabAudit = null;
+        let lastDetectedSheets = [];
 
         function isValidLiveScriptUrl(url) {
             const s = String(url || '').trim();
@@ -1452,20 +1502,22 @@
             saveState(STORAGE_KEYS.taskRules, checklistRules);
             saveState(STORAGE_KEYS.taskLogs, checklistLogs);
             saveState(STORAGE_KEYS.syncConfig, syncConfig);
-            if (triggerAutoPush && syncConfig.autoPush && syncConfig.scriptUrl) {
+            if (triggerAutoPush && syncConfig.autoPush && isValidLiveScriptUrl(syncConfig.scriptUrl)) {
                 pushToGoogleSheets(true);
             }
         }
 
         /* =========================================================================
-           4. THEME, DROPDOWN MENU & TAB NAVIGATION
+           4. THEME, DROPDOWN MENU & ROLE-GUARDED TAB NAVIGATION
            ========================================================================= */
         function applyTheme(mode) {
             const isDark = mode === 'dark';
             document.documentElement.classList.toggle('dark', isDark);
-            document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
-            document.getElementById('themeLabel').textContent = isDark ? 'Light' : 'Dark';
-            saveState(STORAGE_KEYS.theme, mode);
+            const icon = document.getElementById('themeIcon');
+            const lbl = document.getElementById('themeLabel');
+            if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+            if (lbl) lbl.textContent = isDark ? 'Light' : 'Dark';
+            saveState(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
         }
 
         function toggleTheme() {
@@ -1473,22 +1525,47 @@
             applyTheme(isDark ? 'light' : 'dark');
         }
 
-        function toggleDataSyncMenu() {
-            document.getElementById('dataSyncDropdown').classList.toggle('hidden');
+        function toggleDataSyncMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('dataSyncMenu');
+            if (menu) menu.classList.toggle('hidden');
         }
 
         function closeDataSyncMenu() {
-            document.getElementById('dataSyncDropdown').classList.add('hidden');
+            const menu = document.getElementById('dataSyncMenu');
+            if (menu) menu.classList.add('hidden');
         }
 
         document.addEventListener('click', (e) => {
-            const wrapper = document.getElementById('dataSyncMenuWrapper');
-            if (wrapper && !wrapper.contains(e.target)) {
-                closeDataSyncMenu();
-            }
+            const wrap = document.getElementById('dataSyncWrapper');
+            if (wrap && !wrap.contains(e.target)) closeDataSyncMenu();
         });
 
+        function applyRoleNavVisibility() {
+            const role = currentUser ? normalizeRoleKey(currentUser.role) : '';
+            const isAdminOrChair = ['admin', 'chairperson'].includes(role);
+            const canSync = ['admin', 'crm', 'chairperson'].includes(role);
+
+            const empBtn = document.getElementById('navEmployeesBtn');
+            const syncBtn = document.getElementById('navSyncBtn');
+            const addJobBtn = document.getElementById('addNewJobBtn');
+            const dataSyncWrap = document.getElementById('dataSyncWrapper');
+
+            if (empBtn) empBtn.classList.toggle('hidden', !isAdminOrChair);
+            if (syncBtn) syncBtn.classList.toggle('hidden', !canSync);
+            if (addJobBtn) addJobBtn.classList.toggle('hidden', role === 'client');
+            if (dataSyncWrap) dataSyncWrap.classList.toggle('hidden', !canSync);
+        }
+
         function switchMainTab(tabName) {
+            const role = currentUser ? normalizeRoleKey(currentUser.role) : '';
+            if (tabName === 'employees' && !['admin', 'chairperson'].includes(role)) {
+                tabName = 'pipeline';
+            }
+            if (tabName === 'sync' && !['admin', 'crm', 'chairperson'].includes(role)) {
+                tabName = 'pipeline';
+            }
+
             activeTab = tabName;
             ['pipeline', 'finished', 'tasks', 'employees', 'sync'].forEach(t => {
                 const sec = document.getElementById('tab-' + t);
@@ -1500,6 +1577,8 @@
                     ? 'nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer'
                     : 'nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer';
             });
+
+            applyRoleNavVisibility();
 
             if (tabName === 'pipeline') renderFMSBoard();
             if (tabName === 'finished') renderFinishedBoard();
@@ -1540,10 +1619,98 @@
             return [1];
         }
 
+        function saveUserSession(user) {
+            if (!user) return;
+            saveState(STORAGE_KEYS.session, {
+                id: user.id,
+                name: user.name,
+                phone: user.phone || '',
+                savedAt: Date.now()
+            });
+        }
+
+        function clearUserSession() {
+            try { localStorage.removeItem(STORAGE_KEYS.session); } catch (_) {}
+        }
+
+        function findSavedSessionUser() {
+            const saved = loadState(STORAGE_KEYS.session, null);
+            if (!saved || (!saved.id && !saved.name && !saved.phone)) return null;
+            const savedDigits = String(saved.phone || '').replace(/[^0-9]/g, '');
+            const matched = employeesList.find(emp => {
+                if (saved.id && emp.id === saved.id) return true;
+                if (saved.name && emp.name.trim().toLowerCase() === String(saved.name).trim().toLowerCase()) return true;
+                const empDigits = String(emp.phone || '').replace(/[^0-9]/g, '');
+                return savedDigits.length >= 8 && empDigits.endsWith(savedDigits.slice(-10));
+            });
+            if (!matched || String(matched.status || 'Active').toLowerCase() !== 'active') {
+                clearUserSession();
+                return null;
+            }
+            return matched;
+        }
+
+        function activateUserSession(matched, isRestored = false) {
+            currentUser = { ...matched, role: normalizeRoleKey(matched.role) };
+            document.getElementById('loginOverlay').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+
+            document.getElementById('currentUserAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('currentUserName').textContent = currentUser.name;
+            document.getElementById('currentUserRole').textContent = formatRoleDisplay(currentUser.role);
+
+            applyRoleNavVisibility();
+            switchMainTab('pipeline');
+            if (!isRestored) {
+                showToast('Welcome back, ' + currentUser.name + '!');
+            }
+
+            const shouldAutoPull = (typeof ASTRRRA_LIVE_CONFIG === 'undefined') || ASTRRRA_LIVE_CONFIG.autoPullOnLogin !== false;
+            if (isValidLiveScriptUrl(syncConfig.scriptUrl) && shouldAutoPull) {
+                pullFromGoogleSheets(isRestored);
+            } else {
+                updateLiveSyncBadge(isValidLiveScriptUrl(syncConfig.scriptUrl) ? 'live' : 'local');
+            }
+        }
+
+        function revalidateActiveSession() {
+            if (!currentUser) return;
+            const curDigits = String(currentUser.phone || '').replace(/[^0-9]/g, '');
+            const liveEmp = employeesList.find(emp => {
+                if (emp.id === currentUser.id) return true;
+                if (emp.name.trim().toLowerCase() === currentUser.name.trim().toLowerCase()) return true;
+                const empDigits = String(emp.phone || '').replace(/[^0-9]/g, '');
+                return curDigits.length >= 8 && empDigits.endsWith(curDigits.slice(-10));
+            });
+
+            if (!liveEmp || String(liveEmp.status || 'Active').toLowerCase() !== 'active') {
+                logoutUser();
+                showToast('Your account is inactive or was removed. Please contact Admin.', 'error');
+                return;
+            }
+
+            currentUser = { ...liveEmp, role: normalizeRoleKey(liveEmp.role) };
+            document.getElementById('currentUserAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('currentUserName').textContent = currentUser.name;
+            document.getElementById('currentUserRole').textContent = formatRoleDisplay(currentUser.role);
+
+            if (loadState(STORAGE_KEYS.session, null)) {
+                saveUserSession(currentUser);
+            }
+            applyRoleNavVisibility();
+            if (activeTab === 'employees' && !['admin', 'chairperson'].includes(currentUser.role)) {
+                switchMainTab('pipeline');
+            } else if (activeTab === 'sync' && !['admin', 'crm', 'chairperson'].includes(currentUser.role)) {
+                switchMainTab('pipeline');
+            }
+        }
+
         document.getElementById('loginForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const rawId = document.getElementById('loginIdentifier').value.trim();
             const rawPass = document.getElementById('loginPassword').value.trim().toLowerCase();
+            const rememberEl = document.getElementById('loginRememberMe');
+            const keepSignedIn = rememberEl ? rememberEl.checked : true;
             const errBox = document.getElementById('loginError');
             errBox.classList.add('hidden');
 
@@ -1573,44 +1740,29 @@
                 return;
             }
 
-            currentUser = { ...matched, role: normalizeRoleKey(matched.role) };
-            document.getElementById('loginOverlay').classList.add('hidden');
-            document.getElementById('appShell').classList.remove('hidden');
-            document.getElementById('loginForm').reset();
-
-            // Header user info
-            document.getElementById('currentUserAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
-            document.getElementById('currentUserName').textContent = currentUser.name;
-            document.getElementById('currentUserRole').textContent = formatRoleDisplay(currentUser.role);
-
-            // Role-based nav tab visibility
-            const isAdminOrChair = ['admin', 'chairperson'].includes(currentUser.role);
-            document.getElementById('navEmployeesBtn').classList.toggle('hidden', !isAdminOrChair);
-            document.getElementById('navSyncBtn').classList.toggle('hidden', !['admin', 'crm', 'chairperson'].includes(currentUser.role));
-            document.getElementById('addNewJobBtn').classList.toggle('hidden', currentUser.role === 'client');
-
-            switchMainTab('pipeline');
-            showToast('Welcome back, ' + currentUser.name + '!');
-
-            // Auto-Pull live Google Sheet data immediately on login if Step 4 URL is configured
-            const shouldAutoPull = (typeof ASTRRRA_LIVE_CONFIG === 'undefined') || ASTRRRA_LIVE_CONFIG.autoPullOnLogin !== false;
-            if (isValidLiveScriptUrl(syncConfig.scriptUrl) && shouldAutoPull) {
-                pullFromGoogleSheets(false);
+            if (keepSignedIn) {
+                saveUserSession(matched);
             } else {
-                updateLiveSyncBadge(isValidLiveScriptUrl(syncConfig.scriptUrl) ? 'live' : 'local');
+                clearUserSession();
             }
+
+            document.getElementById('loginForm').reset();
+            if (rememberEl) rememberEl.checked = true;
+            activateUserSession(matched, false);
         });
 
         function logoutUser() {
             currentUser = null;
+            clearUserSession();
             document.getElementById('appShell').classList.add('hidden');
             document.getElementById('loginOverlay').classList.remove('hidden');
             document.getElementById('loginError').classList.add('hidden');
-            document.getElementById('loginIdentifier').focus();
+            const idInput = document.getElementById('loginIdentifier');
+            if (idInput) idInput.focus();
         }
 
         /* =========================================================================
-           6. 7-TAB HYBRID v5 EXCEL EXPORT & IMPORT (DD-MM-YYYY)
+           6. 7-TAB HYBRID v5.2 EXCEL EXPORT, CASE-INSENSITIVE NORMALIZATION & IMPORT
            ========================================================================= */
         function buildTaskMasterExportRows() {
             return checklistRules.map(normalizeTaskRule).map(r => {
@@ -1701,15 +1853,44 @@
             }
         };
 
+        // Case-insensitive alias mapping so slight column name variations never hide data
         function normalizeImportedRows(rows, sheetKey) {
+            const aliasMap = {
+                'PARTY NAME': ['party name', 'party', 'client name', 'client', 'customer name', 'customer'],
+                'PRODUCT NAME': ['product name', 'product', 'item name', 'item', 'job name', 'description'],
+                'PO Qty': ['po qty', 'qty', 'quantity', 'order qty'],
+                'Job ID': ['job id', 'job no', 'job number', 'order id'],
+                'Due Date': ['due date', 'target date', 'delivery date'],
+                'Status': ['status', 'stage status', 'current status'],
+                'Assigned Role': ['assigned role', 'role', 'department', 'assigned to'],
+                'Priority': ['priority'],
+                'Remarks': ['remarks', 'remark', 'notes', 'note'],
+                'Payment Status': ['payment status', 'pay status']
+            };
+
             let counter = 1;
             return (rows || [])
                 .filter(r => Object.values(r).some(v => String(v === null || v === undefined ? '' : v).trim() !== ''))
                 .map(r => {
                     const out = {};
+                    const lowerLookup = {};
                     Object.keys(r).forEach(k => {
-                        out[k] = isDateColumnKey(k) ? formatDateDDMMYYYY(r[k]) : r[k];
+                        const val = isDateColumnKey(k) ? formatDateDDMMYYYY(r[k]) : r[k];
+                        out[k] = val;
+                        lowerLookup[k.trim().toLowerCase()] = val;
                     });
+
+                    // Populate canonical keys if only an alias exists
+                    Object.keys(aliasMap).forEach(canonical => {
+                        if (out[canonical] !== undefined && String(out[canonical]).trim() !== '') return;
+                        for (const al of aliasMap[canonical]) {
+                            if (lowerLookup[al] !== undefined && String(lowerLookup[al]).trim() !== '') {
+                                out[canonical] = lowerLookup[al];
+                                break;
+                            }
+                        }
+                    });
+
                     if (!String(out['Job ID'] || '').trim()) {
                         out['Job ID'] = 'AST-' + String(counter++).padStart(3, '0');
                     }
@@ -1754,7 +1935,7 @@
                     const enq = readTab(['Enquiry sheet', 'Enquiry']);
                     if (enq) { fmsWorkbooks.enquiry = normalizeImportedRows(enq, 'enquiry'); importedTabs++; }
 
-                    const run = readTab(['RunningPendency sheet', 'RunningPendency', 'Running']);
+                    const run = readTab(['RunningPendency sheet', 'Running Pendency sheet', 'RunningPendency', 'Running']);
                     if (run) { fmsWorkbooks.running = normalizeImportedRows(run, 'running'); importedTabs++; }
 
                     const comp = readTab(['complete sheet', 'Complete']);
@@ -1763,7 +1944,7 @@
                     const pay = readTab(['payment sheet', 'Payment']);
                     if (pay) { fmsWorkbooks.payment = normalizeImportedRows(pay, 'payment'); importedTabs++; }
 
-                    const tm = readTab(['Task_Master']);
+                    const tm = readTab(['Task_Master', 'Task Master']);
                     if (tm) {
                         const parsed = tm.filter(r => r['Task Description']).map(r => {
                             const emp = employeesList.find(em => em.name.toLowerCase() === String(r['Assigned To'] || '').trim().toLowerCase());
@@ -1781,7 +1962,7 @@
                         importedTabs++;
                     }
 
-                    const tl = readTab(['Task_Logs']);
+                    const tl = readTab(['Task_Logs', 'Task Logs']);
                     if (tl) {
                         const parsedLogs = tl.filter(r => r['Task Description']).map(r => {
                             const emp = employeesList.find(em => em.name.toLowerCase() === String(r['Employee'] || '').trim().toLowerCase());
@@ -1809,6 +1990,7 @@
                     renderFMSBoard();
                     renderFinishedBoard();
                     renderTasksTab();
+                    renderSyncAuditGrid();
                     showToast('Imported ' + importedTabs + ' tab(s) from ' + file.name + ' (DD-MM-YYYY normalized)!');
                 } catch (err) {
                     showToast('Failed to import Excel: ' + err.message, 'error');
@@ -1818,7 +2000,7 @@
         }
 
         /* =========================================================================
-           7. ACTIVE PIPELINE BOARD (4-COLUMN KANBAN + ROLE RESTRICTIONS)
+           7. ACTIVE PIPELINE BOARD (4-COLUMN KANBAN + 7-TAB TABLE)
            ========================================================================= */
         function getActivePipelineJobs() {
             const list = [];
@@ -2044,6 +2226,30 @@
             renderWorkbookTable();
         }
 
+        function getTableRowsForSheet(sheetKey) {
+            if (['enquiry', 'running', 'complete', 'payment'].includes(sheetKey)) {
+                return { editable: true, rows: fmsWorkbooks[sheetKey] || [] };
+            }
+            if (sheetKey === 'taskMaster') {
+                return { editable: false, rows: buildTaskMasterExportRows() };
+            }
+            if (sheetKey === 'taskLogs') {
+                return { editable: false, rows: buildTaskLogsExportRows() };
+            }
+            if (sheetKey === 'masterLists') {
+                const keys = Object.keys(masterLists || DEFAULT_MASTER_LISTS);
+                const maxLen = keys.reduce((m, k) => Math.max(m, Array.isArray(masterLists[k]) ? masterLists[k].length : 0), 0);
+                const rows = [];
+                for (let i = 0; i < maxLen; i++) {
+                    const obj = {};
+                    keys.forEach(k => { obj[k] = (masterLists[k] && masterLists[k][i] !== undefined) ? masterLists[k][i] : ''; });
+                    rows.push(obj);
+                }
+                return { editable: false, rows };
+            }
+            return { editable: false, rows: [] };
+        }
+
         function renderWorkbookTable() {
             document.querySelectorAll('.wb-sheet-btn').forEach(btn => {
                 const isAct = btn.getAttribute('data-sheet') === activeWorkbookSheet;
@@ -2052,7 +2258,7 @@
                     : 'wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer';
             });
 
-            const rows = fmsWorkbooks[activeWorkbookSheet] || [];
+            const { editable, rows } = getTableRowsForSheet(activeWorkbookSheet);
             document.getElementById('workbookRowCount').textContent = rows.length + ' row' + (rows.length === 1 ? '' : 's');
             const thead = document.getElementById('workbookTableHead');
             const tbody = document.getElementById('workbookTableBody');
@@ -2064,14 +2270,16 @@
             }
 
             const cols = Object.keys(rows[0]).filter(k => !k.startsWith('_'));
-            thead.innerHTML = '<tr>' + cols.map(c => '<th class="px-4 py-2.5 whitespace-nowrap">' + escapeHTML(c) + '</th>').join('') + '<th class="px-4 py-2.5 text-right">Action</th></tr>';
+            thead.innerHTML = '<tr>' + cols.map(c => '<th class="px-4 py-2.5 whitespace-nowrap">' + escapeHTML(c) + '</th>').join('') + (editable ? '<th class="px-4 py-2.5 text-right">Action</th>' : '') + '</tr>';
             tbody.innerHTML = rows.map((r, idx) => (
                 '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
                     cols.map(c => '<td class="px-4 py-2.5 whitespace-nowrap">' + escapeHTML(isDateColumnKey(c) ? formatDateDDMMYYYY(r[c]) : r[c]) + '</td>').join('') +
-                    '<td class="px-4 py-2.5 text-right whitespace-nowrap">' +
-                        '<button type="button" onclick="openJobModal(\'' + activeWorkbookSheet + '\', ' + idx + ')" class="text-indigo-600 hover:underline font-semibold mr-2 cursor-pointer">Edit</button>' +
-                        '<button type="button" onclick="deleteWorkbookRow(\'' + activeWorkbookSheet + '\', ' + idx + ')" class="text-rose-600 hover:underline font-semibold cursor-pointer">Delete</button>' +
-                    '</td>' +
+                    (editable ? (
+                        '<td class="px-4 py-2.5 text-right whitespace-nowrap">' +
+                            '<button type="button" onclick="openJobModal(\'' + activeWorkbookSheet + '\', ' + idx + ')" class="text-indigo-600 hover:underline font-semibold mr-2 cursor-pointer">Edit</button>' +
+                            '<button type="button" onclick="deleteWorkbookRow(\'' + activeWorkbookSheet + '\', ' + idx + ')" class="text-rose-600 hover:underline font-semibold cursor-pointer">Delete</button>' +
+                        '</td>'
+                    ) : '') +
                 '</tr>'
             )).join('');
         }
@@ -2489,7 +2697,6 @@
             renderTable(delStats, 'delStat', 'delTableBody');
             renderTable(chkStats, 'chkStat', 'chkTableBody');
 
-            // Top Performers, Needs Attention & Department Bottlenecks
             const empScores = employeesList.filter(e => e.role !== 'client').map(emp => {
                 const myLogs = checklistLogs.filter(l => l.empId === emp.id);
                 const myPending = pendingRules.filter(r => r.assignee === emp.id || r.assignee === 'ALL');
@@ -2548,7 +2755,6 @@
             const today = getTodayISO();
             const pendingCards = [];
 
-            // 1. Live FMS Factory Tasks
             if (catFilter === 'ALL' || catFilter === 'FMS') {
                 const targetRole = empFilter === 'ALL' ? null : (getEmployeeById(empFilter) ? getEmployeeById(empFilter).role : null);
                 getActivePipelineJobs().filter(j => !j._cancelled).forEach(j => {
@@ -2566,7 +2772,6 @@
                 });
             }
 
-            // 2. Delegations & Checklists
             checklistRules.map(normalizeTaskRule).forEach(r => {
                 if (isRuleCompletedForCurrentCycle(r)) return;
                 if (catFilter !== 'ALL' && catFilter !== r.category) return;
@@ -2601,7 +2806,6 @@
                 '</div>'
             )).join('') : '<div class="p-6 text-center text-xs text-slate-400">All caught up! No pending tasks right now.</div>';
 
-            // Winner's Podium
             const scoreMap = {};
             checklistLogs.forEach(l => {
                 const key = l.empName || l.empId;
@@ -2616,7 +2820,6 @@
                 '</div>'
             )).join('') : '<div class="text-xs text-slate-400">Complete tasks to appear on the podium!</div>';
 
-            // Recent Logs
             document.getElementById('recentLogsList').innerHTML = checklistLogs.length ? checklistLogs.slice(0, 12).map(l => (
                 '<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 text-xs space-y-0.5">' +
                     '<div class="flex justify-between items-center">' +
@@ -2700,7 +2903,7 @@
         });
 
         /* =========================================================================
-           11. EMPLOYEE MANAGEMENT
+           11. EMPLOYEE MANAGEMENT (STRICTLY ADMIN & CHAIRPERSON ONLY)
            ========================================================================= */
         function renderEmployeesTable() {
             document.getElementById('empTotalBadge').textContent = employeesList.length;
@@ -2727,6 +2930,10 @@
         }
 
         function openEmployeeModal(empId = null) {
+            if (!currentUser || !['admin', 'chairperson'].includes(normalizeRoleKey(currentUser.role))) {
+                showToast('Only Admin & Chairperson can manage employees.', 'error');
+                return;
+            }
             document.getElementById('employeeForm').reset();
             document.getElementById('empEditId').value = empId || '';
             if (empId) {
@@ -2752,6 +2959,7 @@
 
         document.getElementById('employeeForm').addEventListener('submit', (e) => {
             e.preventDefault();
+            if (!currentUser || !['admin', 'chairperson'].includes(normalizeRoleKey(currentUser.role))) return;
             const editId = document.getElementById('empEditId').value;
             const name = document.getElementById('empNameInput').value.trim();
             const dept = document.getElementById('empDeptInput').value.trim();
@@ -2779,6 +2987,10 @@
         });
 
         function deleteEmployee(empId) {
+            if (!currentUser || !['admin', 'chairperson'].includes(normalizeRoleKey(currentUser.role))) {
+                showToast('Only Admin & Chairperson can manage employees.', 'error');
+                return;
+            }
             if (currentUser && empId === currentUser.id) {
                 showToast('You cannot remove your own active Admin session.', 'error');
                 return;
@@ -2792,8 +3004,60 @@
         }
 
         /* =========================================================================
-           12. SHEET LINKS & LIVE TWO-WAY APPS SCRIPT BRIDGE (STEP 4 — HYBRID v5)
+           12. SHEET LINKS, LIVE 8-TAB SYNC AUDIT & APPS SCRIPT BRIDGE (v5.2)
            ========================================================================= */
+        function renderSyncAuditGrid() {
+            const grid = document.getElementById('syncAuditGrid');
+            const summary = document.getElementById('detectedTabsSummary');
+            if (!grid) return;
+
+            const items = [
+                { key: 'enquiry', label: '1. Enquiry sheet', localCount: (fmsWorkbooks.enquiry || []).length },
+                { key: 'running', label: '2. RunningPendency', localCount: (fmsWorkbooks.running || []).length },
+                { key: 'complete', label: '3. complete sheet', localCount: (fmsWorkbooks.complete || []).length },
+                { key: 'payment', label: '4. payment sheet', localCount: (fmsWorkbooks.payment || []).length },
+                { key: 'masterLists', label: '5. Master_Lists', localCount: Object.keys(masterLists || {}).length },
+                { key: 'taskMaster', label: '6. Task_Master', localCount: checklistRules.length },
+                { key: 'taskLogs', label: '7. Task_Logs', localCount: checklistLogs.length },
+                { key: 'employees', label: '8. Employees DB', localCount: employeesList.length }
+            ];
+
+            grid.innerHTML = items.map(it => {
+                const remote = lastTabAudit && lastTabAudit[it.key] ? lastTabAudit[it.key] : null;
+                let badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">Local</span>';
+                let sub = 'Loaded: ' + it.localCount + ' rows';
+
+                if (remote) {
+                    if (!remote.found) {
+                        badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300">❌ Missing</span>';
+                        sub = remote.sheetName || 'Tab not found in Sheet';
+                    } else if (remote.rows === 0) {
+                        badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">⚠️ 0 Rows</span>';
+                        sub = 'Tab: ' + remote.sheetName + ' (Click Push once)';
+                    } else {
+                        badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">✅ Synced</span>';
+                        sub = 'Sheet: ' + remote.rows + ' rows (' + remote.sheetName + ')';
+                    }
+                }
+
+                return (
+                    '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">' +
+                        '<div class="flex items-center justify-between gap-1">' +
+                            '<span class="text-xs font-bold text-slate-900 dark:text-white truncate">' + escapeHTML(it.label) + '</span>' +
+                            badgeHtml +
+                        '</div>' +
+                        '<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate" title="' + escapeHTML(sub) + '">' + escapeHTML(sub) + '</div>' +
+                    '</div>'
+                );
+            }).join('');
+
+            if (summary) {
+                summary.textContent = lastDetectedSheets.length
+                    ? ('Tabs detected in Google Sheet: ' + lastDetectedSheets.join(' • '))
+                    : 'Click "Pull from Google Sheet" to inspect live tab names & row counts directly from your Google Sheet.';
+            }
+        }
+
         function populateSyncForm() {
             document.getElementById('syncScriptUrl').value = syncConfig.scriptUrl || '';
             document.getElementById('syncFmsSheetUrl').value = syncConfig.fmsSheetUrl || '';
@@ -2802,6 +3066,7 @@
             if (syncConfig.lastSyncedAt) {
                 document.getElementById('lastSyncInfo').textContent = 'Last synced: ' + syncConfig.lastSyncedAt;
             }
+            renderSyncAuditGrid();
         }
 
         function saveSyncSettings() {
@@ -2830,6 +3095,9 @@
                 const payload = await res.json();
                 if (!payload.ok) throw new Error(payload.error || 'Apps Script returned an error.');
 
+                if (payload.tabAudit) lastTabAudit = payload.tabAudit;
+                if (Array.isArray(payload.detectedSheets)) lastDetectedSheets = payload.detectedSheets;
+
                 if (payload.workbooks) {
                     fmsWorkbooks.enquiry = normalizeImportedRows(payload.workbooks.enquiry || [], 'enquiry');
                     fmsWorkbooks.running = normalizeImportedRows(payload.workbooks.running || [], 'running');
@@ -2845,6 +3113,7 @@
                         role: normalizeRoleKey(e.role),
                         password: generateAutoPassword(e.name, e.phone)
                     }));
+                    revalidateActiveSession();
                 }
                 if (Array.isArray(payload.taskRules) && payload.taskRules.length) {
                     checklistRules = payload.taskRules.filter(r => r['Task Description']).map(r => {
@@ -2892,6 +3161,7 @@
                     renderFinishedBoard();
                     renderTasksTab();
                     if (activeTab === 'employees') renderEmployeesTable();
+                    if (activeTab === 'sync') renderSyncAuditGrid();
                 }
                 if (!silent) showToast('Live data synced from Google Sheets!', 'success');
             } catch (err) {
@@ -2941,16 +3211,22 @@
         }
 
         /* =========================================================================
-           13. INITIALIZATION
+           13. INITIALIZATION (WITH AUTO STAY-LOGGED-IN SESSION RESTORE)
            ========================================================================= */
         window.onload = function () {
             try {
                 const savedTheme = loadState(STORAGE_KEYS.theme, 'light');
                 applyTheme(savedTheme);
+
+                const restoredUser = findSavedSessionUser();
+                if (restoredUser) {
+                    activateUserSession(restoredUser, true);
+                    return;
+                }
+
                 const idInput = document.getElementById('loginIdentifier');
                 if (idInput) idInput.focus();
 
-                // Silent background pull on app open so newly added staff in Google Sheets can log in right away
                 if (isValidLiveScriptUrl(syncConfig.scriptUrl)) {
                     updateLiveSyncBadge('syncing', 'Connecting to live Google Sheet...');
                     pullFromGoogleSheets(true);
