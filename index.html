@@ -450,6 +450,180 @@
                 </div>
             </section>
 
+            <!-- ==================== TAB 3: TASKS / CHECKLIST & MANAGEMENT OVERVIEW ==================== -->
+            <section id="tab-tasks" class="hidden space-y-5">
+                <!-- Management Overview (Admin & Chairperson Only) -->
+                <div id="mgmtTaskOverview" class="hidden space-y-4">
+                    <!-- 6-Card KPI Pulse -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-[11px] font-semibold text-slate-500">Total Tasks</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                                <span id="kpiTotalTasks" class="text-xl font-extrabold text-slate-900 dark:text-white">0</span>
+                                <span id="kpiTotalPct" class="text-[11px] font-bold text-indigo-600">100%</span>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-[11px] font-semibold text-rose-600">Overdue</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                                <span id="kpiOverdueTasks" class="text-xl font-extrabold text-rose-600">0</span>
+                                <span id="kpiOverduePct" class="text-[11px] font-bold text-rose-600">0%</span>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-[11px] font-semibold text-sky-600">Future Pending</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                                <span id="kpiFutureTasks" class="text-xl font-extrabold text-sky-600">0</span>
+                                <span id="kpiFuturePct" class="text-[11px] font-bold text-sky-600">0%</span>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-[11px] font-semibold text-amber-600">Today Pending</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                                <span id="kpiTodayPending" class="text-xl font-extrabold text-amber-600">0</span>
+                                <span id="kpiTodayPendingPct" class="text-[11px] font-bold text-amber-600">0%</span>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-[11px] font-semibold text-emerald-600">Completed</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                                <span id="kpiCompletedTasks" class="text-xl font-extrabold text-emerald-600">0</span>
+                                <span id="kpiCompletedPct" class="text-[11px] font-bold text-emerald-600">0%</span>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="text-[11px] font-semibold text-violet-600">Today Done</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                                <span id="kpiTodayCompleted" class="text-xl font-extrabold text-violet-600">0</span>
+                                <span id="kpiTodayCompletedPct" class="text-[11px] font-bold text-violet-600">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delegation vs. Checklist Side-by-Side Analytics -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <!-- Delegation Overview -->
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">📌 Delegation Overview (One-Time)</h3>
+                                    <p class="text-[11px] text-slate-500">
+                                        Total: <b id="delStatTotal">0</b> • Overdue: <b id="delStatOverdue" class="text-rose-600">0</b> • Future: <b id="delStatFuture">0</b> • Delay Done: <b id="delStatDelay" class="text-purple-600">0</b> • Done: <b id="delStatDone" class="text-emerald-600">0</b>
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" id="delGroupDeptBtn" onclick="setOverviewGrouping('delegation', 'dept')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white cursor-pointer">Dept</button>
+                                    <button type="button" id="delGroupDoerBtn" onclick="setOverviewGrouping('delegation', 'doer')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 cursor-pointer">Doer</button>
+                                </div>
+                            </div>
+                            <input id="delSearchInput" type="text" oninput="renderManagementTaskOverview()" placeholder="Filter department or staff..." class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead class="text-[10px] uppercase text-slate-500 border-b border-slate-100 dark:border-slate-800">
+                                        <tr>
+                                            <th class="py-1.5 pr-2">Group</th>
+                                            <th class="py-1.5 px-1 text-center">Tot</th>
+                                            <th class="py-1.5 px-1 text-center">Done</th>
+                                            <th class="py-1.5 px-1 text-center">Delay</th>
+                                            <th class="py-1.5 px-1 text-center">Overdue</th>
+                                            <th class="py-1.5 pl-2">Compliance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="delTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Checklist Overview -->
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">🔁 Checklist Overview (Routine SOPs)</h3>
+                                    <p class="text-[11px] text-slate-500">
+                                        Total: <b id="chkStatTotal">0</b> • Overdue: <b id="chkStatOverdue" class="text-rose-600">0</b> • Future: <b id="chkStatFuture">0</b> • Delay Done: <b id="chkStatDelay" class="text-purple-600">0</b> • Done: <b id="chkStatDone" class="text-emerald-600">0</b>
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" id="chkGroupDeptBtn" onclick="setOverviewGrouping('checklist', 'dept')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white cursor-pointer">Dept</button>
+                                    <button type="button" id="chkGroupDoerBtn" onclick="setOverviewGrouping('checklist', 'doer')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 cursor-pointer">Doer</button>
+                                </div>
+                            </div>
+                            <input id="chkSearchInput" type="text" oninput="renderManagementTaskOverview()" placeholder="Filter department or staff..." class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead class="text-[10px] uppercase text-slate-500 border-b border-slate-100 dark:border-slate-800">
+                                        <tr>
+                                            <th class="py-1.5 pr-2">Group</th>
+                                            <th class="py-1.5 px-1 text-center">Tot</th>
+                                            <th class="py-1.5 px-1 text-center">Done</th>
+                                            <th class="py-1.5 px-1 text-center">Delay</th>
+                                            <th class="py-1.5 px-1 text-center">Overdue</th>
+                                            <th class="py-1.5 pl-2">Compliance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="chkTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accountability Row: Top Performers, Needs Attention & Dept Bottlenecks -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">🏆 Top Performers</h4>
+                            <div id="topPerformersList" class="space-y-2"></div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-600">⚠️ Needs Attention</h4>
+                            <div id="needsAttentionList" class="space-y-2"></div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-600">🚧 Department Bottlenecks</h4>
+                            <div id="deptBottlenecksList" class="space-y-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Staff Daily Action Workspace & Scoreboard -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-base font-bold text-slate-900 dark:text-white">Pending Tasks &amp; Live FMS Actions</h2>
+                                <span id="pendingTasksCount" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">0</span>
+                            </div>
+                            <button type="button" onclick="openTaskModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
+                                + Assign Task / Checklist
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <select id="taskCategoryFilter" onchange="renderTasksTab()" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                                <option value="ALL">All Categories (FMS + Tasks)</option>
+                                <option value="FMS">🏭 Live FMS Pipeline Jobs</option>
+                                <option value="Delegation">📌 Delegated Tasks</option>
+                                <option value="Checklist">🔁 Routine Checklists</option>
+                            </select>
+                            <select id="taskEmpFilter" onchange="renderTasksTab()" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold"></select>
+                        </div>
+
+                        <div id="pendingTasksList" class="space-y-2.5"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">🏅 Discipline Winner's Podium</h3>
+                            <div id="podiumList" class="space-y-2"></div>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">🕒 Recent Completion Logs</h3>
+                            <div id="recentLogsList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- ==================== TAB 4: MANAGE EMPLOYEES (ADMIN & CHAIRPERSON ONLY) ==================== -->
             <section id="tab-employees" class="hidden space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
@@ -485,9 +659,9 @@
 
             <!-- ==================== TAB 5: SHEET LINKS & LIVE 9-TAB SYNC HEALTH AUDIT ==================== -->
             <section id="tab-sync" class="hidden space-y-5">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4 max-w-4xl">
+                <div id="syncConfigAdminCard" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4 max-w-4xl">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Google Sheets &amp; Apps Script Live Sync (v5.4)</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Google Sheets &amp; Apps Script Live Sync (v5.4 — Admin Only)</h2>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                             Connect your deployed <strong>Astrrra Hybrid v5.4 Apps Script Web App URL</strong> for live two-way sync across all 8 FMS tabs (including <strong>Running Pendency sheet</strong> &amp; <strong>cancelled job</strong>) + Employees with <strong>DD-MM-YYYY</strong> dates.
                         </p>
@@ -1418,26 +1592,28 @@
 
         function applyRoleNavVisibility() {
             const role = currentUser ? normalizeRoleKey(currentUser.role) : '';
+            const isAdmin = role === 'admin';
             const isAdminOrChair = ['admin', 'chairperson'].includes(role);
-            const canSync = ['admin', 'crm', 'chairperson'].includes(role);
 
             const empBtn = document.getElementById('navEmployeesBtn');
             const syncBtn = document.getElementById('navSyncBtn');
             const addJobBtn = document.getElementById('addNewJobBtn');
             const dataSyncWrap = document.getElementById('dataSyncWrapper');
+            const syncAdminCard = document.getElementById('syncConfigAdminCard');
 
             if (empBtn) empBtn.classList.toggle('hidden', !isAdminOrChair);
-            if (syncBtn) syncBtn.classList.toggle('hidden', !canSync);
+            if (syncBtn) {
+                syncBtn.classList.remove('hidden');
+                syncBtn.textContent = isAdmin ? '🔗 Sheet Links & Sync' : '📊 Sync Health Audit';
+            }
             if (addJobBtn) addJobBtn.classList.toggle('hidden', role === 'client');
-            if (dataSyncWrap) dataSyncWrap.classList.toggle('hidden', !canSync);
+            if (dataSyncWrap) dataSyncWrap.classList.toggle('hidden', !isAdmin);
+            if (syncAdminCard) syncAdminCard.classList.toggle('hidden', !isAdmin);
         }
 
         function switchMainTab(tabName) {
             const role = currentUser ? normalizeRoleKey(currentUser.role) : '';
             if (tabName === 'employees' && !['admin', 'chairperson'].includes(role)) {
-                tabName = 'pipeline';
-            }
-            if (tabName === 'sync' && !['admin', 'crm', 'chairperson'].includes(role)) {
                 tabName = 'pipeline';
             }
 
@@ -1574,8 +1750,6 @@
             }
             applyRoleNavVisibility();
             if (activeTab === 'employees' && !['admin', 'chairperson'].includes(currentUser.role)) {
-                switchMainTab('pipeline');
-            } else if (activeTab === 'sync' && !['admin', 'crm', 'chairperson'].includes(currentUser.role)) {
                 switchMainTab('pipeline');
             }
         }
@@ -2502,20 +2676,6 @@
                 showToast(targetSheet === 'cancelled' ? 'Saved directly to cancelled job sheet!' : 'New job added to pipeline!');
             }
 
-            if (editSheet && editIdxStr !== '') {
-                const oldIdx = Number(editIdxStr);
-                if (editSheet === targetSheet) {
-                    fmsWorkbooks[targetSheet][oldIdx] = rowObj;
-                } else {
-                    fmsWorkbooks[editSheet].splice(oldIdx, 1);
-                    fmsWorkbooks[targetSheet].unshift(rowObj);
-                }
-                showToast('Job updated successfully!');
-            } else {
-                fmsWorkbooks[targetSheet].unshift(rowObj);
-                showToast('New job added to pipeline!');
-            }
-
             persistAll(true);
             closeJobModal();
             renderFMSBoard();
@@ -3037,12 +3197,22 @@
         }
 
         function populateSyncForm() {
-            document.getElementById('syncScriptUrl').value = syncConfig.scriptUrl || '';
-            document.getElementById('syncFmsSheetUrl').value = syncConfig.fmsSheetUrl || '';
-            document.getElementById('syncEmpSheetUrl').value = syncConfig.empSheetUrl || '';
-            document.getElementById('syncAutoToggle').checked = Boolean(syncConfig.autoPush);
-            if (syncConfig.lastSyncedAt) {
-                document.getElementById('lastSyncInfo').textContent = 'Last synced: ' + syncConfig.lastSyncedAt;
+            const isAdmin = currentUser && normalizeRoleKey(currentUser.role) === 'admin';
+            const adminCard = document.getElementById('syncConfigAdminCard');
+            if (adminCard) adminCard.classList.toggle('hidden', !isAdmin);
+
+            if (isAdmin) {
+                document.getElementById('syncScriptUrl').value = syncConfig.scriptUrl || '';
+                document.getElementById('syncFmsSheetUrl').value = syncConfig.fmsSheetUrl || '';
+                document.getElementById('syncEmpSheetUrl').value = syncConfig.empSheetUrl || '';
+                document.getElementById('syncAutoToggle').checked = Boolean(syncConfig.autoPush);
+                if (syncConfig.lastSyncedAt) {
+                    document.getElementById('lastSyncInfo').textContent = 'Last synced: ' + syncConfig.lastSyncedAt;
+                }
+            } else {
+                document.getElementById('syncScriptUrl').value = '';
+                document.getElementById('syncFmsSheetUrl').value = '';
+                document.getElementById('syncEmpSheetUrl').value = '';
             }
             renderSyncAuditGrid();
         }
