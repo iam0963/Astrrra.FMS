@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Astrrra FMS &amp; Self-Discipline Hub — Hybrid v5.2</title>
+    <title>Astrrra FMS &amp; Self-Discipline Hub — Hybrid v5.4</title>
     <!-- =========================================================================
-         ASTRRRA GO-LIVE CONFIGURATION (PASTE YOUR STEP 4 URL ONCE BELOW!)
-         1. Open this file in Notepad (or any text editor).
-         2. Replace PASTE_YOUR_STEP4_WEB_APP_URL_HERE with your Apps Script /exec URL.
-         3. Save as index.html and drag your folder to Netlify Drop / Deploys.
-         Every staff phone will auto-connect & auto-sync with zero setup!
+         ASTRRRA GO-LIVE CONFIGURATION (PRE-CONFIGURED FOR ALL EMPLOYEES!)
+         Live Apps Script /exec URL is baked in below so every staff phone & PC
+         auto-connects & auto-syncs immediately with zero manual setup.
          ========================================================================= -->
     <script>
         const ASTRRRA_LIVE_CONFIG = {
-            // REQUIRED: Paste your Step 4 Apps Script Web App URL (ends with /exec)
-            scriptUrl: 'PASTE_YOUR_STEP4_WEB_APP_URL_HERE',
+            // LIVE APPS SCRIPT WEB APP URL (Pre-configured for all employees)
+            scriptUrl: 'https://script.google.com/macros/s/AKfycbyRPChexWliBWG-DLy9szeLnkdVVb8i0DcnLTZWzs3D5b3o83G88LNpjt_w_vIhHrnT/exec',
 
             // OPTIONAL: Leave blank (your /exec URL is already bound to your Master FMS Sheet)
             fmsSheetUrl: '',
@@ -158,7 +156,7 @@
                                 Astrrra FMS &amp; Checklist
                             </h1>
                             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
-                                v5.2 Hybrid • DD-MM-YYYY
+                                v5.4 Hybrid • DD-MM-YYYY
                             </span>
                             <button
                                 type="button"
@@ -200,7 +198,7 @@
                             </button>
                             <div class="border-t border-slate-100 dark:border-slate-800 my-1"></div>
                             <button type="button" onclick="closeDataSyncMenu(); window.downloadCleanExcelWorkbook();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium cursor-pointer">
-                                📥 Download 7-Tab v5 Excel
+                                📥 Download 8-Tab v5 Excel
                             </button>
                             <button type="button" onclick="closeDataSyncMenu(); triggerExcelImport();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium cursor-pointer">
                                 📤 Import Excel (.xlsx)
@@ -286,7 +284,7 @@
                                     Kanban
                                 </button>
                                 <button type="button" id="viewTableBtn" onclick="setPipelineView('table')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
-                                    7-Tab Sheet Table
+                                    8-Tab Sheet Table
                                 </button>
                             </div>
                             <button type="button" id="addNewJobBtn" onclick="openJobModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
@@ -377,15 +375,15 @@
                         <div id="kanbanCol4" class="p-3 space-y-3 flex-1 min-h-[260px]"></div>
                     </div>
                 </div>
-
-                <!-- Full 7-Tab Sheet Table View -->
+                <!-- Full 8-Tab Sheet Table View -->
                 <div id="fmsTableView" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
                     <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" data-sheet="enquiry" onclick="switchWorkbookSheet('enquiry')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Enquiry sheet</button>
-                            <button type="button" data-sheet="running" onclick="switchWorkbookSheet('running')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">RunningPendency sheet</button>
+                            <button type="button" data-sheet="running" onclick="switchWorkbookSheet('running')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Running Pendency sheet</button>
                             <button type="button" data-sheet="complete" onclick="switchWorkbookSheet('complete')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">complete sheet</button>
                             <button type="button" data-sheet="payment" onclick="switchWorkbookSheet('payment')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">payment sheet</button>
+                            <button type="button" data-sheet="cancelled" onclick="switchWorkbookSheet('cancelled')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">cancelled job</button>
                             <button type="button" data-sheet="masterLists" onclick="switchWorkbookSheet('masterLists')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Master_Lists</button>
                             <button type="button" data-sheet="taskMaster" onclick="switchWorkbookSheet('taskMaster')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Task_Master</button>
                             <button type="button" data-sheet="taskLogs" onclick="switchWorkbookSheet('taskLogs')" class="wb-sheet-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Task_Logs</button>
@@ -438,183 +436,17 @@
                         <div id="finishedColClients" class="p-3 space-y-3 min-h-[240px]"></div>
                     </div>
                 </div>
-            </section>
 
-            <!-- ==================== TAB 3: TASKS / CHECKLIST (HYBRID MANAGEMENT + STAFF WORKSPACE) ==================== -->
-            <section id="tab-tasks" class="hidden space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                    <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Tasks, Delegations &amp; Daily Checklists</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Live FMS assignments + Delegated work + Recurring SOP Checklists (synced to Task_Master &amp; Task_Logs).</p>
+                <!-- Cancelled Jobs Archive (0.7 No Order / Order Cancelled -> "cancelled job" sheet) -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                    <div class="px-4 py-3 bg-rose-50/80 dark:bg-rose-950/40 border-b border-rose-100 dark:border-rose-900/60 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">🚫 Cancelled Jobs (0.7 No Order / Order Cancelled)</span>
+                            <span class="block text-[11px] text-slate-500 dark:text-slate-400">Synced directly with the <strong>cancelled job</strong> tab in your Google Sheet.</span>
+                        </div>
+                        <span id="finishedCountCancelled" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">0</span>
                     </div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <button
-                            type="button"
-                            onclick="window.downloadCleanExcelWorkbook()"
-                            class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer"
-                        >
-                            📥 Export v5 Hybrid Excel
-                        </button>
-                        <button
-                            type="button"
-                            onclick="openTaskModal()"
-                            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer"
-                        >
-                            + Assign Task / Checklist
-                        </button>
-                    </div>
-                </div>
-
-                <!-- MANAGEMENT MIS OVERVIEW (Visible to Admin & Chairperson only) -->
-                <div id="mgmtTaskOverview" class="hidden space-y-4">
-                    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                            <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Total Tasks</div>
-                            <div id="kpiTotalTasks" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0</div>
-                            <div id="kpiTotalPct" class="text-[11px] font-semibold text-slate-400 mt-0.5">100%</div>
-                        </div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                            <div class="text-[11px] font-semibold text-rose-600 dark:text-rose-400">Overdue Tasks</div>
-                            <div id="kpiOverdueTasks" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0</div>
-                            <div id="kpiOverduePct" class="text-[11px] font-semibold text-rose-500 mt-0.5">0%</div>
-                        </div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                            <div class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">Future Pending</div>
-                            <div id="kpiFutureTasks" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0</div>
-                            <div id="kpiFuturePct" class="text-[11px] font-semibold text-amber-500 mt-0.5">0%</div>
-                        </div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                            <div class="text-[11px] font-semibold text-orange-600 dark:text-orange-400">Today Pending</div>
-                            <div id="kpiTodayPending" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0</div>
-                            <div id="kpiTodayPendingPct" class="text-[11px] font-semibold text-orange-500 mt-0.5">0%</div>
-                        </div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Completed Tasks</div>
-                            <div id="kpiCompletedTasks" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0</div>
-                            <div id="kpiCompletedPct" class="text-[11px] font-semibold text-emerald-500 mt-0.5">0%</div>
-                        </div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                            <div class="text-[11px] font-semibold text-teal-600 dark:text-teal-400">Today Completed</div>
-                            <div id="kpiTodayCompleted" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0</div>
-                            <div id="kpiTodayCompletedPct" class="text-[11px] font-semibold text-teal-500 mt-0.5">0%</div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">📋 Delegation Work Overview</h3>
-                                <div class="flex items-center gap-1.5">
-                                    <input id="delSearchInput" type="text" oninput="renderManagementTaskOverview()" placeholder="Filter..." class="w-28 sm:w-36 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                                    <button type="button" id="delGroupDeptBtn" onclick="setOverviewGrouping('delegation','dept')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Department</button>
-                                    <button type="button" id="delGroupDoerBtn" onclick="setOverviewGrouping('delegation','doer')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Doer</button>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-5 gap-2 text-center">
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-slate-400">Total</div><div id="delStatTotal" class="text-sm font-extrabold text-indigo-600">0</div></div>
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-rose-500">Overdue</div><div id="delStatOverdue" class="text-sm font-extrabold text-rose-600">0</div></div>
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-amber-500">Future</div><div id="delStatFuture" class="text-sm font-extrabold text-amber-600">0</div></div>
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-purple-500">Delay Done</div><div id="delStatDelay" class="text-sm font-extrabold text-purple-600">0</div></div>
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-emerald-500">Completed</div><div id="delStatDone" class="text-sm font-extrabold text-emerald-600">0</div></div>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left text-xs">
-                                    <thead class="text-[10px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800">
-                                        <tr>
-                                            <th class="py-2 pr-2">Group</th>
-                                            <th class="py-2 px-1 text-center">Total</th>
-                                            <th class="py-2 px-1 text-center">Done</th>
-                                            <th class="py-2 px-1 text-center">Delay</th>
-                                            <th class="py-2 px-1 text-center">Overdue</th>
-                                            <th class="py-2 pl-2">Compliance</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="delTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">✅ Checklist Work Overview</h3>
-                                <div class="flex items-center gap-1.5">
-                                    <input id="chkSearchInput" type="text" oninput="renderManagementTaskOverview()" placeholder="Filter..." class="w-28 sm:w-36 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                                    <button type="button" id="chkGroupDeptBtn" onclick="setOverviewGrouping('checklist','dept')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Department</button>
-                                    <button type="button" id="chkGroupDoerBtn" onclick="setOverviewGrouping('checklist','doer')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Doer</button>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-5 gap-2 text-center">
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-slate-400">Total</div><div id="chkStatTotal" class="text-sm font-extrabold text-indigo-600">0</div></div>
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-rose-500">Overdue</div><div id="chkStatOverdue" class="text-sm font-extrabold text-rose-600">0</div></div>
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-amber-500">Future</div><div id="chkStatFuture" class="text-sm font-extrabold text-amber-600">0</div></div>
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-purple-500">Delay Done</div><div id="chkStatDelay" class="text-sm font-extrabold text-purple-600">0</div></div>
-                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><div class="text-[10px] text-emerald-500">Completed</div><div id="chkStatDone" class="text-sm font-extrabold text-emerald-600">0</div></div>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left text-xs">
-                                    <thead class="text-[10px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800">
-                                        <tr>
-                                            <th class="py-2 pr-2">Group</th>
-                                            <th class="py-2 px-1 text-center">Total</th>
-                                            <th class="py-2 px-1 text-center">Done</th>
-                                            <th class="py-2 px-1 text-center">Delay</th>
-                                            <th class="py-2 px-1 text-center">Overdue</th>
-                                            <th class="py-2 pl-2">Compliance</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="chkTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
-                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">🌟 Top Performers</h4>
-                            <div id="topPerformersList" class="space-y-2"></div>
-                        </div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
-                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">⚠️ Needs Attention</h4>
-                            <div id="needsAttentionList" class="space-y-2"></div>
-                        </div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
-                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">🚧 Department Bottlenecks</h4>
-                            <div id="deptBottlenecksList" class="space-y-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STAFF ACTION WORKSPACE + PODIUM -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Action Queue (Pending Tasks)</h3>
-                                <span id="pendingTasksCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">0</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <select id="taskCategoryFilter" onchange="renderTasksTab()" class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-                                    <option value="ALL">All Types</option>
-                                    <option value="FMS">FMS Live Jobs</option>
-                                    <option value="Delegation">Delegations</option>
-                                    <option value="Checklist">Checklists</option>
-                                </select>
-                                <select id="taskEmpFilter" onchange="renderTasksTab()" class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></select>
-                            </div>
-                        </div>
-                        <div id="pendingTasksList" class="space-y-2.5"></div>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
-                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">🏆 Winner's Podium</h3>
-                            <div id="podiumList" class="space-y-2"></div>
-                        </div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
-                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">🕒 Recent Completion Logs</h3>
-                            <div id="recentLogsList" class="space-y-2 max-h-64 overflow-y-auto"></div>
-                        </div>
-                    </div>
+                    <div id="finishedColCancelled" class="p-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
             </section>
 
@@ -651,13 +483,13 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 5: SHEET LINKS & LIVE 8-TAB SYNC HEALTH AUDIT ==================== -->
+            <!-- ==================== TAB 5: SHEET LINKS & LIVE 9-TAB SYNC HEALTH AUDIT ==================== -->
             <section id="tab-sync" class="hidden space-y-5">
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4 max-w-4xl">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Google Sheets &amp; Apps Script Live Sync (v5.2)</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Google Sheets &amp; Apps Script Live Sync (v5.4)</h2>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            Connect your deployed <strong>Astrrra Hybrid v5.2 Apps Script Web App URL</strong> for live two-way sync across all 7 FMS tabs + Employees with <strong>DD-MM-YYYY</strong> dates.
+                            Connect your deployed <strong>Astrrra Hybrid v5.4 Apps Script Web App URL</strong> for live two-way sync across all 8 FMS tabs (including <strong>Running Pendency sheet</strong> &amp; <strong>cancelled job</strong>) + Employees with <strong>DD-MM-YYYY</strong> dates.
                         </p>
                     </div>
                     <div class="space-y-3 text-xs sm:text-sm">
@@ -691,24 +523,24 @@
                             ⬆️ Push to Google Sheet
                         </button>
                         <button type="button" onclick="window.downloadCleanExcelWorkbook()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold cursor-pointer">
-                            📥 Download 7-Tab Hybrid v5 Excel
+                            📥 Download 8-Tab Hybrid v5 Excel
                         </button>
                     </div>
                     <p id="lastSyncInfo" class="text-xs text-slate-500 dark:text-slate-400">Status: Running in local browser storage until Apps Script Bridge is connected.</p>
                 </div>
 
-                <!-- LIVE 8-TAB SYNC HEALTH AUDIT -->
+                <!-- LIVE 9-TAB SYNC HEALTH AUDIT -->
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3 max-w-4xl">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">📊 Live 8-Tab Sync Health Audit</h3>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">📊 Live 9-Tab Sync Health Audit</h3>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400">Shows exact live row counts synced from your Google Sheet vs. loaded in the portal.</p>
                         </div>
                         <button type="button" onclick="pullFromGoogleSheets(false)" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 cursor-pointer">
                             🔄 Re-Check All Tabs
                         </button>
                     </div>
-                    <div id="syncAuditGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                    <div id="syncAuditGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
                     <p id="detectedTabsSummary" class="text-[11px] text-slate-500 dark:text-slate-400 pt-1"></p>
                 </div>
             </section>
@@ -735,6 +567,7 @@
                             <option value="running_4">Stage 4: F23 &amp; Dispatch</option>
                             <option value="complete">Completed Orders</option>
                             <option value="payment">Payment Tracker</option>
+                            <option value="cancelled">Cancelled Job (0.7 No Order / Cancelled)</option>
                         </select>
                     </div>
                     <div>
@@ -1359,7 +1192,8 @@
                     'Payment Status': 'Overdue',
                     'Remarks': 'Follow up with Accounts Dept'
                 }
-            ]
+            ],
+            cancelled: []
         };
 
         const DEFAULT_TASK_RULES = [
@@ -1413,6 +1247,11 @@
             password: generateAutoPassword(e.name, e.phone)
         }));
         let fmsWorkbooks = loadState(STORAGE_KEYS.workbooks, DEFAULT_FMS_WORKBOOKS);
+        if (!Array.isArray(fmsWorkbooks.enquiry)) fmsWorkbooks.enquiry = [];
+        if (!Array.isArray(fmsWorkbooks.running)) fmsWorkbooks.running = [];
+        if (!Array.isArray(fmsWorkbooks.complete)) fmsWorkbooks.complete = [];
+        if (!Array.isArray(fmsWorkbooks.payment)) fmsWorkbooks.payment = [];
+        if (!Array.isArray(fmsWorkbooks.cancelled)) fmsWorkbooks.cancelled = [];
         let masterLists = loadState(STORAGE_KEYS.masterLists, DEFAULT_MASTER_LISTS);
         let checklistRules = loadState(STORAGE_KEYS.taskRules, DEFAULT_TASK_RULES).map(normalizeTaskRule);
         let checklistLogs = loadState(STORAGE_KEYS.taskLogs, DEFAULT_TASK_LOGS);
@@ -1421,24 +1260,29 @@
 
         function isValidLiveScriptUrl(url) {
             const s = String(url || '').trim();
-            return s.startsWith('http') && !s.includes('PASTE_YOUR_STEP4_WEB_APP_URL_HERE');
+            return /^https:\/\/script\.google\.com\/.*\/exec(\?.*)?$/i.test(s) && !s.includes('PASTE_YOUR_STEP4_WEB_APP_URL_HERE');
         }
 
         const preconfiguredScriptUrl = (typeof ASTRRRA_LIVE_CONFIG !== 'undefined' && isValidLiveScriptUrl(ASTRRRA_LIVE_CONFIG.scriptUrl))
             ? ASTRRRA_LIVE_CONFIG.scriptUrl.trim()
             : '';
         const savedSyncRaw = loadState(STORAGE_KEYS.syncConfig, {});
-        const hasSavedLiveUrl = isValidLiveScriptUrl(savedSyncRaw.scriptUrl);
+        const hasCustomSavedUrl = Boolean(savedSyncRaw.customOverride) && isValidLiveScriptUrl(savedSyncRaw.scriptUrl);
 
+        // Guarantee every employee device uses the baked-in live URL (overriding stale/blank localStorage)
         let syncConfig = {
-            scriptUrl: hasSavedLiveUrl ? savedSyncRaw.scriptUrl.trim() : preconfiguredScriptUrl,
+            scriptUrl: hasCustomSavedUrl ? savedSyncRaw.scriptUrl.trim() : (preconfiguredScriptUrl || (isValidLiveScriptUrl(savedSyncRaw.scriptUrl) ? savedSyncRaw.scriptUrl.trim() : '')),
             fmsSheetUrl: savedSyncRaw.fmsSheetUrl || ((typeof ASTRRRA_LIVE_CONFIG !== 'undefined' && ASTRRRA_LIVE_CONFIG.fmsSheetUrl) ? ASTRRRA_LIVE_CONFIG.fmsSheetUrl.trim() : ''),
             empSheetUrl: savedSyncRaw.empSheetUrl || ((typeof ASTRRRA_LIVE_CONFIG !== 'undefined' && ASTRRRA_LIVE_CONFIG.empSheetUrl) ? ASTRRRA_LIVE_CONFIG.empSheetUrl.trim() : ''),
-            autoPush: hasSavedLiveUrl
-                ? Boolean(savedSyncRaw.autoPush)
-                : (preconfiguredScriptUrl ? (typeof ASTRRRA_LIVE_CONFIG === 'undefined' || ASTRRRA_LIVE_CONFIG.autoPushOnSave !== false) : false),
+            autoPush: typeof savedSyncRaw.autoPush === 'boolean' && hasCustomSavedUrl
+                ? savedSyncRaw.autoPush
+                : (preconfiguredScriptUrl ? (typeof ASTRRRA_LIVE_CONFIG === 'undefined' || ASTRRRA_LIVE_CONFIG.autoPushOnSave !== false) : Boolean(savedSyncRaw.autoPush)),
+            customOverride: hasCustomSavedUrl,
             lastSyncedAt: savedSyncRaw.lastSyncedAt || ''
         };
+        if (preconfiguredScriptUrl && !hasCustomSavedUrl) {
+            saveState(STORAGE_KEYS.syncConfig, syncConfig);
+        }
 
         function updateLiveSyncBadge(state, detailText) {
             const badge = document.getElementById('liveSyncStatusBadge');
@@ -1486,13 +1330,44 @@
 
         function nextJobId() {
             let maxNum = 0;
-            ['enquiry', 'running', 'complete', 'payment'].forEach(sh => {
+            ['enquiry', 'running', 'complete', 'payment', 'cancelled'].forEach(sh => {
                 (fmsWorkbooks[sh] || []).forEach(r => {
                     const m = String(r['Job ID'] || '').match(/AST-(\d+)/i);
                     if (m) maxNum = Math.max(maxNum, Number(m[1]));
                 });
             });
             return 'AST-' + String(maxNum + 1).padStart(3, '0');
+        }
+
+        function routeCancelledRows() {
+            if (!Array.isArray(fmsWorkbooks.cancelled)) fmsWorkbooks.cancelled = [];
+            const seen = new Set(
+                fmsWorkbooks.cancelled
+                    .map(r => String(r['Job ID'] || '').trim().toUpperCase())
+                    .filter(Boolean)
+            );
+            let moved = 0;
+            ['enquiry', 'running'].forEach(sh => {
+                const kept = [];
+                (fmsWorkbooks[sh] || []).forEach(row => {
+                    if (isCancelledRow(row)) {
+                        const id = String(row['Job ID'] || '').trim().toUpperCase();
+                        if (!id || !seen.has(id)) {
+                            if (id) seen.add(id);
+                            fmsWorkbooks.cancelled.unshift({
+                                ...row,
+                                'Status': row['Status'] || '0.7 No Order / Order Cancelled',
+                                'Cancelled Date': row['Cancelled Date'] || getTodayDDMMYYYY()
+                            });
+                            moved++;
+                        }
+                    } else {
+                        kept.push(row);
+                    }
+                });
+                fmsWorkbooks[sh] = kept;
+            });
+            return moved;
         }
 
         function persistAll(triggerAutoPush = false) {
@@ -1830,9 +1705,10 @@
                 };
 
                 XLSX.utils.book_append_sheet(wb, safeSheet(fmsWorkbooks.enquiry, emptyEnquiry), 'Enquiry sheet');
-                XLSX.utils.book_append_sheet(wb, safeSheet(fmsWorkbooks.running, emptyEnquiry), 'RunningPendency sheet');
+                XLSX.utils.book_append_sheet(wb, safeSheet(fmsWorkbooks.running, emptyEnquiry), 'Running Pendency sheet');
                 XLSX.utils.book_append_sheet(wb, safeSheet(fmsWorkbooks.complete, { 'Job ID': '', 'PARTY NAME': '', 'PRODUCT NAME': '', 'PO Qty': '', 'Dispatched Date': '', 'Remarks': '' }), 'complete sheet');
                 XLSX.utils.book_append_sheet(wb, safeSheet(fmsWorkbooks.payment, { 'Job ID': '', 'PARTY NAME': '', 'PRODUCT NAME': '', 'Amount': 0, 'Due Date': '', 'Payment Status': 'Pending', 'Remarks': '' }), 'payment sheet');
+                XLSX.utils.book_append_sheet(wb, safeSheet(fmsWorkbooks.cancelled, { ...emptyEnquiry, 'Cancelled Date': '' }), 'cancelled job');
 
                 const mlKeys = Object.keys(masterLists || DEFAULT_MASTER_LISTS);
                 const mlMaxLen = mlKeys.reduce((m, k) => Math.max(m, Array.isArray(masterLists[k]) ? masterLists[k].length : 0), 0);
@@ -1847,7 +1723,7 @@
 
                 const filename = 'Astrrra_FMS_Master_v5_Hybrid_' + getTodayDDMMYYYY() + '.xlsx';
                 XLSX.writeFile(wb, filename);
-                showToast('Downloaded ' + filename + ' (All 7 Tabs • DD-MM-YYYY)!');
+                showToast('Downloaded ' + filename + ' (All 8 Tabs • DD-MM-YYYY)!');
             } catch (err) {
                 showToast('Excel export error: ' + err.message, 'error');
             }
@@ -1935,7 +1811,7 @@
                     const enq = readTab(['Enquiry sheet', 'Enquiry']);
                     if (enq) { fmsWorkbooks.enquiry = normalizeImportedRows(enq, 'enquiry'); importedTabs++; }
 
-                    const run = readTab(['RunningPendency sheet', 'Running Pendency sheet', 'RunningPendency', 'Running']);
+                    const run = readTab(['Running Pendency sheet', 'Running Pendency', 'Running']);
                     if (run) { fmsWorkbooks.running = normalizeImportedRows(run, 'running'); importedTabs++; }
 
                     const comp = readTab(['complete sheet', 'Complete']);
@@ -1943,6 +1819,11 @@
 
                     const pay = readTab(['payment sheet', 'Payment']);
                     if (pay) { fmsWorkbooks.payment = normalizeImportedRows(pay, 'payment'); importedTabs++; }
+
+                    const canc = readTab(['cancelled job', 'Cancelled job', 'Cancelled Jobs', 'cancelled sheet', 'Cancelled']);
+                    if (canc) { fmsWorkbooks.cancelled = normalizeImportedRows(canc, 'cancelled'); importedTabs++; }
+
+                    routeCancelledRows();
 
                     const tm = readTab(['Task_Master', 'Task Master']);
                     if (tm) {
@@ -2026,6 +1907,17 @@
                     _role: normalizeRoleKey(row['Assigned Role'] || defaultRole),
                     _cancelled: isCancelledRow(row),
                     _hold: isHoldRow(row)
+                });
+            });
+            (fmsWorkbooks.cancelled || []).forEach((row, idx) => {
+                list.push({
+                    ...row,
+                    _sheet: 'cancelled',
+                    _index: idx,
+                    _stage: 1,
+                    _role: normalizeRoleKey(row['Assigned Role'] || 'crm'),
+                    _cancelled: true,
+                    _hold: false
                 });
             });
             return list;
@@ -2227,7 +2119,7 @@
         }
 
         function getTableRowsForSheet(sheetKey) {
-            if (['enquiry', 'running', 'complete', 'payment'].includes(sheetKey)) {
+            if (['enquiry', 'running', 'complete', 'payment', 'cancelled'].includes(sheetKey)) {
                 return { editable: true, rows: fmsWorkbooks[sheetKey] || [] };
             }
             if (sheetKey === 'taskMaster') {
@@ -2380,6 +2272,45 @@
                     '</div>' +
                 '</div>'
             )).join('') : '<div class="p-6 text-center text-xs text-slate-400">No clients recorded.</div>';
+
+            const cancelled = (fmsWorkbooks.cancelled || []).map((r, i) => ({ ...r, _idx: i })).filter(r => clientFilter(r['PARTY NAME']));
+            const cancCountEl = document.getElementById('finishedCountCancelled');
+            const cancBodyEl = document.getElementById('finishedColCancelled');
+            if (cancCountEl) cancCountEl.textContent = cancelled.length;
+            if (cancBodyEl) {
+                cancBodyEl.innerHTML = cancelled.length ? cancelled.map(c => (
+                    '<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">' +
+                        '<div class="flex justify-between items-center gap-1">' +
+                            '<span class="text-[11px] font-mono font-bold text-rose-600 dark:text-rose-400">' + escapeHTML(c['Job ID'] || 'CANC') + '</span>' +
+                            '<span class="text-[10px] text-slate-400">' + escapeHTML(formatDateDDMMYYYY(c['Cancelled Date'] || c['PO Date']) || '') + '</span>' +
+                        '</div>' +
+                        '<div class="text-sm font-bold text-slate-900 dark:text-white">' + escapeHTML(c['PARTY NAME'] || 'Unnamed Party') + '</div>' +
+                        '<div class="text-xs text-slate-600 dark:text-slate-300">' + escapeHTML(c['PRODUCT NAME'] || '') + (c['PO Qty'] ? ' • Qty: <b>' + escapeHTML(c['PO Qty']) + '</b>' : '') + '</div>' +
+                        '<div class="text-[11px] font-semibold text-rose-600 dark:text-rose-400">' + escapeHTML(c['Status'] || '0.7 No Order / Order Cancelled') + '</div>' +
+                        (c['Remarks'] ? '<div class="text-[11px] text-slate-500 italic">' + escapeHTML(c['Remarks']) + '</div>' : '') +
+                        (!isClient ? (
+                            '<div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2">' +
+                                '<button type="button" onclick="openJobModal(\'cancelled\', ' + c._idx + ')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:text-indigo-600 cursor-pointer">Edit</button>' +
+                                '<button type="button" onclick="restoreCancelledJob(' + c._idx + ')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer">Restore to Enquiry ↩</button>' +
+                            '</div>'
+                        ) : '') +
+                    '</div>'
+                )).join('') : '<div class="col-span-full p-5 text-center text-xs text-slate-400">No cancelled (0.7) jobs recorded.</div>';
+            }
+        }
+
+        function restoreCancelledJob(index) {
+            if (!Array.isArray(fmsWorkbooks.cancelled) || !fmsWorkbooks.cancelled[index]) return;
+            const job = { ...fmsWorkbooks.cancelled[index] };
+            fmsWorkbooks.cancelled.splice(index, 1);
+            job['Status'] = '0.1 Enquiry & Punching of Order';
+            job['Assigned Role'] = job['Assigned Role'] || 'CRM';
+            delete job['Cancelled Date'];
+            fmsWorkbooks.enquiry.unshift(job);
+            persistAll(true);
+            renderFMSBoard();
+            renderFinishedBoard();
+            showToast((job['Job ID'] || job['PARTY NAME']) + ' restored to Enquiry sheet!');
         }
 
         function markPaymentReceived(index) {
@@ -2397,6 +2328,24 @@
             const val = document.getElementById('jobSheetSelect').value;
             document.getElementById('paymentExtraFields').classList.toggle('hidden', val !== 'payment');
             document.getElementById('printingSpecFields').classList.toggle('hidden', val === 'payment');
+
+            const statusInput = document.getElementById('jobSubStatusInput');
+            if (!statusInput) return;
+            const cur = statusInput.value.trim();
+            if (val === 'cancelled') {
+                if (!isCancelledRow({ 'Status': cur })) {
+                    statusInput.value = '0.7 No Order / Order Cancelled';
+                }
+            } else if (isCancelledRow({ 'Status': cur })) {
+                const defaults = {
+                    enquiry: '0.1 Enquiry & Punching of Order',
+                    running_2: '2.1 Paper & Plate Ordering',
+                    running_3: '3.1 Peeragarhi — Lamination / Die-Cut / Pasting',
+                    running_4: '4.1 F23 — QC, Packing & Dispatch',
+                    complete: '5.0 Dispatched'
+                };
+                statusInput.value = defaults[val] || '';
+            }
         }
 
         function openJobModal(sheet = null, index = null) {
@@ -2475,7 +2424,16 @@
             const dueFormatted = formatDateDDMMYYYY(document.getElementById('jobDateInput').value || getTodayISO());
             const poDateRaw = document.getElementById('jobPoDateInput').value;
             const poDateFormatted = poDateRaw ? formatDateDDMMYYYY(poDateRaw) : (existingRow['PO Date'] || '');
-            const subStatusVal = document.getElementById('jobSubStatusInput').value.trim() || defaultStatus;
+            let subStatusVal = document.getElementById('jobSubStatusInput').value.trim() || defaultStatus;
+
+            // Auto-route any "0.7 No Order / Order Cancelled" status straight into "cancelled job"
+            if (selVal === 'cancelled' || (targetSheet !== 'payment' && targetSheet !== 'complete' && isCancelledRow({ 'Status': subStatusVal }))) {
+                targetSheet = 'cancelled';
+                if (!isCancelledRow({ 'Status': subStatusVal })) {
+                    subStatusVal = '0.7 No Order / Order Cancelled';
+                }
+            }
+            if (!Array.isArray(fmsWorkbooks[targetSheet])) fmsWorkbooks[targetSheet] = [];
 
             let rowObj;
             if (targetSheet === 'payment') {
@@ -2523,6 +2481,25 @@
                     'Due Date': dueFormatted,
                     'Priority': document.getElementById('jobPriorityInput').value
                 };
+                if (targetSheet === 'cancelled') {
+                    rowObj['Cancelled Date'] = existingRow['Cancelled Date'] || getTodayDDMMYYYY();
+                } else {
+                    delete rowObj['Cancelled Date'];
+                }
+            }
+
+            if (editSheet && editIdxStr !== '') {
+                const oldIdx = Number(editIdxStr);
+                if (editSheet === targetSheet) {
+                    fmsWorkbooks[targetSheet][oldIdx] = rowObj;
+                } else {
+                    fmsWorkbooks[editSheet].splice(oldIdx, 1);
+                    fmsWorkbooks[targetSheet].unshift(rowObj);
+                }
+                showToast(targetSheet === 'cancelled' ? 'Job moved to cancelled job sheet!' : 'Job updated successfully!');
+            } else {
+                fmsWorkbooks[targetSheet].unshift(rowObj);
+                showToast(targetSheet === 'cancelled' ? 'Saved directly to cancelled job sheet!' : 'New job added to pipeline!');
             }
 
             if (editSheet && editIdxStr !== '') {
@@ -3004,7 +2981,7 @@
         }
 
         /* =========================================================================
-           12. SHEET LINKS, LIVE 8-TAB SYNC AUDIT & APPS SCRIPT BRIDGE (v5.2)
+           12. SHEET LINKS, LIVE 9-TAB SYNC AUDIT & APPS SCRIPT BRIDGE (v5.4)
            ========================================================================= */
         function renderSyncAuditGrid() {
             const grid = document.getElementById('syncAuditGrid');
@@ -3013,13 +2990,14 @@
 
             const items = [
                 { key: 'enquiry', label: '1. Enquiry sheet', localCount: (fmsWorkbooks.enquiry || []).length },
-                { key: 'running', label: '2. RunningPendency', localCount: (fmsWorkbooks.running || []).length },
+                { key: 'running', label: '2. Running Pendency', localCount: (fmsWorkbooks.running || []).length },
                 { key: 'complete', label: '3. complete sheet', localCount: (fmsWorkbooks.complete || []).length },
                 { key: 'payment', label: '4. payment sheet', localCount: (fmsWorkbooks.payment || []).length },
-                { key: 'masterLists', label: '5. Master_Lists', localCount: Object.keys(masterLists || {}).length },
-                { key: 'taskMaster', label: '6. Task_Master', localCount: checklistRules.length },
-                { key: 'taskLogs', label: '7. Task_Logs', localCount: checklistLogs.length },
-                { key: 'employees', label: '8. Employees DB', localCount: employeesList.length }
+                { key: 'cancelled', label: '5. cancelled job', localCount: (fmsWorkbooks.cancelled || []).length },
+                { key: 'masterLists', label: '6. Master_Lists', localCount: Object.keys(masterLists || {}).length },
+                { key: 'taskMaster', label: '7. Task_Master', localCount: checklistRules.length },
+                { key: 'taskLogs', label: '8. Task_Logs', localCount: checklistLogs.length },
+                { key: 'employees', label: '9. Employees DB', localCount: employeesList.length }
             ];
 
             grid.innerHTML = items.map(it => {
@@ -3071,7 +3049,9 @@
 
         function saveSyncSettings() {
             const enteredUrl = document.getElementById('syncScriptUrl').value.trim();
-            syncConfig.scriptUrl = isValidLiveScriptUrl(enteredUrl) ? enteredUrl : preconfiguredScriptUrl;
+            const validEntered = isValidLiveScriptUrl(enteredUrl);
+            syncConfig.scriptUrl = validEntered ? enteredUrl : preconfiguredScriptUrl;
+            syncConfig.customOverride = validEntered && enteredUrl !== preconfiguredScriptUrl;
             syncConfig.fmsSheetUrl = document.getElementById('syncFmsSheetUrl').value.trim();
             syncConfig.empSheetUrl = document.getElementById('syncEmpSheetUrl').value.trim();
             syncConfig.autoPush = document.getElementById('syncAutoToggle').checked;
@@ -3103,6 +3083,8 @@
                     fmsWorkbooks.running = normalizeImportedRows(payload.workbooks.running || [], 'running');
                     fmsWorkbooks.complete = normalizeImportedRows(payload.workbooks.complete || [], 'complete');
                     fmsWorkbooks.payment = normalizeImportedRows(payload.workbooks.payment || [], 'payment');
+                    fmsWorkbooks.cancelled = normalizeImportedRows(payload.workbooks.cancelled || [], 'cancelled');
+                    routeCancelledRows();
                 }
                 if (payload.masterLists && Object.keys(payload.masterLists).length) {
                     masterLists = payload.masterLists;
@@ -3188,7 +3170,8 @@
                             enquiry: cleanRowsForExport(fmsWorkbooks.enquiry),
                             running: cleanRowsForExport(fmsWorkbooks.running),
                             complete: cleanRowsForExport(fmsWorkbooks.complete),
-                            payment: cleanRowsForExport(fmsWorkbooks.payment)
+                            payment: cleanRowsForExport(fmsWorkbooks.payment),
+                            cancelled: cleanRowsForExport(fmsWorkbooks.cancelled)
                         },
                         taskMasterRows: buildTaskMasterExportRows(),
                         taskLogRows: buildTaskLogsExportRows(),
@@ -3203,7 +3186,7 @@
                 const lastSyncEl = document.getElementById('lastSyncInfo');
                 if (lastSyncEl) lastSyncEl.textContent = 'Last synced (Pushed): ' + syncConfig.lastSyncedAt;
                 updateLiveSyncBadge('live', 'Last saved: ' + syncConfig.lastSyncedAt + ' — Click to refresh');
-                if (!silent) showToast('All 7 tabs synced to Google Sheets (DD-MM-YYYY)!', 'success');
+                if (!silent) showToast('All 8 tabs synced to Google Sheets (DD-MM-YYYY)!', 'success');
             } catch (err) {
                 updateLiveSyncBadge('error', 'Push error: ' + err.message);
                 if (!silent) showToast('Push failed: ' + err.message, 'error');
