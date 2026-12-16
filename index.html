@@ -17,8 +17,8 @@
             // OPTIONAL: Leave blank (your /exec URL is already bound to your Master FMS Sheet)
             fmsSheetUrl: '',
 
-            // OPTIONAL: Paste your Astrrra Employees Google Sheet URL to sync staff changes live
-            empSheetUrl: '',
+            // LIVE ASTRRRA EMPLOYEES GOOGLE SHEET URL (Pre-configured for all employees)
+            empSheetUrl: 'https://docs.google.com/spreadsheets/d/1yTQ8WQVgQg07eyNnc7xTkNRztoFTIRniLgO0sO7Ao7A/edit?usp=sharing',
 
             // RECOMMENDED: Keep both true for automatic mobile sync across all phones
             autoPullOnLogin: true,
@@ -1440,21 +1440,24 @@
         const preconfiguredScriptUrl = (typeof ASTRRRA_LIVE_CONFIG !== 'undefined' && isValidLiveScriptUrl(ASTRRRA_LIVE_CONFIG.scriptUrl))
             ? ASTRRRA_LIVE_CONFIG.scriptUrl.trim()
             : '';
+        const preconfiguredEmpSheetUrl = (typeof ASTRRRA_LIVE_CONFIG !== 'undefined' && ASTRRRA_LIVE_CONFIG.empSheetUrl)
+            ? ASTRRRA_LIVE_CONFIG.empSheetUrl.trim()
+            : '';
         const savedSyncRaw = loadState(STORAGE_KEYS.syncConfig, {});
         const hasCustomSavedUrl = Boolean(savedSyncRaw.customOverride) && isValidLiveScriptUrl(savedSyncRaw.scriptUrl);
 
-        // Guarantee every employee device uses the baked-in live URL (overriding stale/blank localStorage)
+        // Guarantee every employee device uses the baked-in live URLs (overriding stale/blank localStorage)
         let syncConfig = {
             scriptUrl: hasCustomSavedUrl ? savedSyncRaw.scriptUrl.trim() : (preconfiguredScriptUrl || (isValidLiveScriptUrl(savedSyncRaw.scriptUrl) ? savedSyncRaw.scriptUrl.trim() : '')),
             fmsSheetUrl: savedSyncRaw.fmsSheetUrl || ((typeof ASTRRRA_LIVE_CONFIG !== 'undefined' && ASTRRRA_LIVE_CONFIG.fmsSheetUrl) ? ASTRRRA_LIVE_CONFIG.fmsSheetUrl.trim() : ''),
-            empSheetUrl: savedSyncRaw.empSheetUrl || ((typeof ASTRRRA_LIVE_CONFIG !== 'undefined' && ASTRRRA_LIVE_CONFIG.empSheetUrl) ? ASTRRRA_LIVE_CONFIG.empSheetUrl.trim() : ''),
+            empSheetUrl: hasCustomSavedUrl && savedSyncRaw.empSheetUrl ? savedSyncRaw.empSheetUrl.trim() : (preconfiguredEmpSheetUrl || savedSyncRaw.empSheetUrl || ''),
             autoPush: typeof savedSyncRaw.autoPush === 'boolean' && hasCustomSavedUrl
                 ? savedSyncRaw.autoPush
                 : (preconfiguredScriptUrl ? (typeof ASTRRRA_LIVE_CONFIG === 'undefined' || ASTRRRA_LIVE_CONFIG.autoPushOnSave !== false) : Boolean(savedSyncRaw.autoPush)),
             customOverride: hasCustomSavedUrl,
             lastSyncedAt: savedSyncRaw.lastSyncedAt || ''
         };
-        if (preconfiguredScriptUrl && !hasCustomSavedUrl) {
+        if ((preconfiguredScriptUrl || preconfiguredEmpSheetUrl) && !hasCustomSavedUrl) {
             saveState(STORAGE_KEYS.syncConfig, syncConfig);
         }
 
@@ -3220,10 +3223,11 @@
         function saveSyncSettings() {
             const enteredUrl = document.getElementById('syncScriptUrl').value.trim();
             const validEntered = isValidLiveScriptUrl(enteredUrl);
+            const enteredEmpUrl = document.getElementById('syncEmpSheetUrl').value.trim();
             syncConfig.scriptUrl = validEntered ? enteredUrl : preconfiguredScriptUrl;
-            syncConfig.customOverride = validEntered && enteredUrl !== preconfiguredScriptUrl;
+            syncConfig.empSheetUrl = enteredEmpUrl || preconfiguredEmpSheetUrl;
+            syncConfig.customOverride = (validEntered && enteredUrl !== preconfiguredScriptUrl) || (Boolean(enteredEmpUrl) && enteredEmpUrl !== preconfiguredEmpSheetUrl);
             syncConfig.fmsSheetUrl = document.getElementById('syncFmsSheetUrl').value.trim();
-            syncConfig.empSheetUrl = document.getElementById('syncEmpSheetUrl').value.trim();
             syncConfig.autoPush = document.getElementById('syncAutoToggle').checked;
             persistAll(false);
             updateLiveSyncBadge(isValidLiveScriptUrl(syncConfig.scriptUrl) ? 'live' : 'local');
@@ -3335,7 +3339,7 @@
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
                         action: 'push',
-                        empSheetUrl: syncConfig.empSheetUrl || '',
+                        empSheetUrl: syncConfig.empSheetUrl || preconfiguredEmpSheetUrl || '',
                         workbooks: {
                             enquiry: cleanRowsForExport(fmsWorkbooks.enquiry),
                             running: cleanRowsForExport(fmsWorkbooks.running),
